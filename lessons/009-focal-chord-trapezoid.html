@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>第 9 题｜焦点弦里的隐藏梯形</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%23132d42'/%3E%3Cline x1='16' y1='10' x2='16' y2='54' stroke='%234cc3c7' stroke-width='2.5' stroke-dasharray='4 3'/%3E%3Cpath d='M52 12 Q24 22 24 32 Q24 42 52 52' stroke='%23fff' stroke-width='3.2' fill='none'/%3E%3Cline x1='46' y1='16' x2='29' y2='44' stroke='%23e8a44a' stroke-width='3'/%3E%3Ccircle cx='36' cy='32' r='3.6' fill='%23e8a44a'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f1f4f8;
+      --paper: #ffffff;
+      --ink: #152b40;
+      --ink-strong: #0e2032;
+      --muted: #4f6478;
+      --teal: #087e82;
+      --teal-dark: #066366;
+      --teal-soft: #eaf6f6;
+      --blue: #245cbb;
+      --gold: #b86b18;
+      --warn-bg: #fff6e8;
+      --warn-line: #d4913e;
+      --line: #d5dfe9;
+      --line-strong: #bccad8;
+      --radius: 14px;
+      --base-size: 18px;
+      --math-scale: 1.24em;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      font-size: var(--base-size);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button,
+    input,
+    a.btn-link {
+      font: inherit;
+    }
+
+    button,
+    a.btn-link {
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 9px 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      line-height: 1.2;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover:not(:disabled),
+    a.btn-link:hover {
+      background: #e9f3f5;
+      border-color: #93b3ba;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a.btn-link:focus-visible {
+      outline: 3px solid #e7a348;
+      outline-offset: 2px;
+    }
+
+    button.primary {
+      background: var(--teal);
+      color: #ffffff;
+      border-color: var(--teal);
+      font-weight: 600;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+    }
+
+    /* Header */
+    header {
+      background: #132d42;
+      color: #ffffff;
+      padding: 13px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 10px rgba(19, 45, 66, 0.12);
+    }
+
+    .head-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .back-link {
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #eef5fb;
+      border-color: rgba(255, 255, 255, 0.25);
+      padding: 7px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    .head-title {
+      min-width: 0;
+    }
+
+    header small {
+      display: block;
+      color: #bfd0df;
+      font-size: 13px;
+      letter-spacing: 1.6px;
+      line-height: 1.3;
+    }
+
+    header strong {
+      display: block;
+      font-size: clamp(18px, 1.9vw, 23px);
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    header button,
+    header a.btn-link.action-btn {
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      border-color: rgba(189, 209, 224, 0.42);
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+
+    header button:hover:not(:disabled),
+    header a.btn-link.action-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    header button.active-toggle {
+      background: var(--teal);
+      border-color: #46c2c6;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .offline-pill {
+      font-size: 12px;
+      color: #a6e3e5;
+      background: rgba(8, 126, 130, 0.28);
+      border: 1px solid rgba(140, 225, 227, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main container */
+    main {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 16px 24px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Step tabs */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .steps button {
+      font-size: 14.5px;
+      padding: 9px 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      border-color: var(--line);
+    }
+
+    .steps button.active {
+      color: #ffffff;
+      background: var(--teal);
+      border-color: var(--teal);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(8, 126, 130, 0.22);
+    }
+
+    /* Two-column teaching stage */
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      min-width: 0;
+      box-shadow: 0 2px 10px rgba(19, 45, 66, 0.04);
+    }
+
+    .figure {
+      padding: 16px 18px;
+    }
+
+    .fig-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 13.5px;
+      letter-spacing: 1.5px;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(24px, 2.5vw, 37px);
+      margin: 8px 0 13px;
+      line-height: 1.24;
+      color: var(--ink-strong);
+    }
+
+    h2 {
+      font-size: 22px;
+      margin: 10px 0;
+    }
+
+    p {
+      line-height: 1.62;
+      margin: 10px 0;
+    }
+
+    .prompt {
+      border-left: 4px solid var(--teal);
+      padding: 11px 14px;
+      background: var(--teal-soft);
+      border-radius: 0 8px 8px 0;
+      font-weight: 700;
+      line-height: 1.52;
+      color: #103244;
+    }
+
+    /* Math typography */
+    .math {
+      font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+      font-size: var(--math-scale);
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .math sup,
+    .math sub {
+      font-size: 0.7em;
+      line-height: 0;
+      position: relative;
+      vertical-align: baseline;
+    }
+
+    .math sup {
+      top: -0.45em;
+    }
+
+    .math sub {
+      bottom: -0.22em;
+    }
+
+    .sqrt {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: nowrap;
+    }
+
+    .sqrt-sign {
+      font-size: 1.05em;
+      line-height: 1;
+      margin-right: -0.04em;
+    }
+
+    .sqrt-rad {
+      border-top: 1.4px solid currentColor;
+      padding: 0 0.12em 0 0.08em;
+      line-height: 1.15;
+    }
+
+    .frac {
+      display: inline-flex;
+      vertical-align: middle;
+      flex-direction: column;
+      text-align: center;
+      line-height: 1.16;
+      margin: 0 0.14em;
+    }
+
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.18em 0.08em;
+    }
+
+    .frac > span:last-child {
+      padding: 0.09em 0.18em 0;
+    }
+
+    .eq {
+      background: #f4f7fb;
+      border: 1px solid #e3ebf3;
+      border-left: 3px solid #9ab5c9;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 10px 0;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
+    .eq strong {
+      color: var(--teal-dark);
+    }
+
+    .options {
+      display: grid;
+      gap: 9px;
+      margin: 12px 0;
+    }
+
+    .option {
+      border: 1px solid var(--line);
+      background: #fcfdfe;
+      border-radius: 9px;
+      padding: 10px 13px;
+      line-height: 1.5;
+    }
+
+    .answer {
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .wrong {
+      color: #a63d2d;
+      font-weight: 700;
+    }
+
+    .key {
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .reveal {
+      margin: 13px 0 10px;
+      min-height: 42px;
+      padding: 10px 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .notes {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-line);
+      border-radius: 0 8px 8px 0;
+      padding: 11px 14px;
+      font-size: 0.88em;
+      line-height: 1.65;
+      margin-top: 12px;
+      color: #463218;
+    }
+
+    /* Legend & SVG */
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 6px 0 10px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .svg-frame {
+      border: 1px solid #e2eaf2;
+      border-radius: 10px;
+      background: #fafcfe;
+      overflow: hidden;
+    }
+
+    .figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 52vh;
+      user-select: none;
+    }
+
+    /* Slider & interactive controls */
+    .controls {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slider-row label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-strong);
+      white-space: nowrap;
+    }
+
+    .slider-row input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 8px;
+      border-radius: 999px;
+      background: #d7e2ec;
+      outline: none;
+      touch-action: pan-y;
+      cursor: pointer;
+    }
+
+    .slider-row input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 7px rgba(19, 45, 66, 0.28);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .slider-row input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+      background: var(--teal-dark);
+    }
+
+    .slider-row input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 7px rgba(19, 45, 66, 0.28);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-row button {
+      font-size: 14px;
+      padding: 8px 13px;
+      min-height: 38px;
+    }
+
+    .preset-row button.is-active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .mini {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 8px 0 0;
+      line-height: 1.45;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 9px;
+      margin: 12px 0 0;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      background: #f9fbfd;
+      border-radius: 9px;
+      padding: 8px 11px;
+      min-width: 0;
+    }
+
+    .stat small {
+      display: block;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+
+    .stat b {
+      display: block;
+      font-family: "Cambria Math", Cambria, Georgia, serif;
+      font-size: clamp(20px, 1.8vw, 25px);
+      color: var(--ink-strong);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    /* Footer navigation */
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .foot button {
+      font-size: 15.5px;
+      min-height: 44px;
+      padding: 9px 18px;
+    }
+
+    .page-meta {
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .kbd-hint {
+      color: var(--muted);
+    }
+
+    .printonly {
+      display: none;
+    }
+
+    /* Progressive enhancement: No-JS fallback for Android HTML Viewers */
+    .js-only {
+      display: none !important;
+    }
+
+    html.js-enabled .js-only {
+      display: revert !important;
+    }
+
+    html.js-enabled .steps.js-only {
+      display: grid !important;
+    }
+
+    html.js-enabled .controls.js-only {
+      display: flex !important;
+    }
+
+    html.js-enabled .foot.js-only {
+      display: flex !important;
+    }
+
+    html.js-enabled .stats.js-only {
+      display: grid !important;
+    }
+
+    html.js-enabled .head-actions button.js-only {
+      display: inline-flex !important;
+    }
+
+    .nojs-banner {
+      background: #eaf6f6;
+      border: 1px solid #b6dfe0;
+      border-left: 4px solid var(--teal);
+      color: #123544;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    html.js-enabled .nojs-banner,
+    html.js-enabled .nojs-only {
+      display: none !important;
+    }
+
+    .static-step {
+      padding: 14px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .static-step:first-of-type {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .static-step h2 {
+      font-size: 20px;
+      color: var(--ink-strong);
+      margin: 4px 0 8px;
+    }
+
+    /* Classroom Projection / Fullscreen Mode (教室大屏幕投影优化) */
+    body.projection,
+    body.is-fullscreen {
+      --bg: #eef2f6;
+      --ink: #0e2032;
+      --ink-strong: #081523;
+      --muted: #394f64;
+      --base-size: 21px;
+      --math-scale: 1.3em;
+    }
+
+    body.projection main,
+    body.is-fullscreen main {
+      max-width: 1780px;
+      padding: 12px 28px 12px;
+    }
+
+    body.projection header,
+    body.is-fullscreen header {
+      padding: 10px 28px;
+    }
+
+    body.projection header strong,
+    body.is-fullscreen header strong {
+      font-size: clamp(21px, 2vw, 27px);
+    }
+
+    body.projection .steps,
+    body.is-fullscreen .steps {
+      margin-bottom: 12px;
+    }
+
+    body.projection .steps button,
+    body.is-fullscreen .steps button {
+      font-size: 16.5px;
+      padding: 9px 10px;
+    }
+
+    body.projection .panel,
+    body.is-fullscreen .panel {
+      padding: 18px 24px;
+      border-color: #c1d0de;
+    }
+
+    body.projection h1,
+    body.is-fullscreen h1 {
+      font-size: clamp(28px, 2.7vw, 41px);
+      margin: 6px 0 12px;
+    }
+
+    body.projection .figure svg,
+    body.is-fullscreen .figure svg {
+      max-height: 53vh;
+    }
+
+    body.projection .legend,
+    body.is-fullscreen .legend {
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+
+    body.projection .eq,
+    body.is-fullscreen .eq {
+      padding: 12px 16px;
+      border-left-width: 4px;
+    }
+
+    body.projection .frac > span:first-child,
+    body.is-fullscreen .frac > span:first-child {
+      border-bottom-width: 1.8px;
+    }
+
+    body.projection .stat b,
+    body.is-fullscreen .stat b {
+      font-size: 28px;
+    }
+
+    body.projection .stat small,
+    body.is-fullscreen .stat small {
+      font-size: 14.5px;
+    }
+
+    body.projection .slider-row label,
+    body.is-fullscreen .slider-row label,
+    body.projection .preset-row button,
+    body.is-fullscreen .preset-row button {
+      font-size: 16px;
+    }
+
+    body.projection .slider-row input[type="range"]::-webkit-slider-thumb,
+    body.is-fullscreen .slider-row input[type="range"]::-webkit-slider-thumb {
+      width: 30px;
+      height: 30px;
+    }
+
+    /* Compact laptop height (e.g. 1280x720 / 1366x768) when NOT in projection mode */
+    @media (min-width: 1000px) and (max-height: 780px) {
+      body:not(.projection):not(.is-fullscreen) {
+        --base-size: 16.5px;
+      }
+
+      body:not(.projection):not(.is-fullscreen) header {
+        padding: 10px 24px;
+      }
+
+      body:not(.projection):not(.is-fullscreen) main {
+        padding: 10px 22px 10px;
+      }
+
+      body:not(.projection):not(.is-fullscreen) .steps {
+        margin-bottom: 10px;
+      }
+
+      body:not(.projection):not(.is-fullscreen) .steps button {
+        padding: 7px 6px;
+      }
+
+      body:not(.projection):not(.is-fullscreen) .panel {
+        padding: 15px 18px;
+      }
+
+      body:not(.projection):not(.is-fullscreen) h1 {
+        font-size: 28px;
+        margin: 6px 0 10px;
+      }
+
+      body:not(.projection):not(.is-fullscreen) .figure svg {
+        max-height: 45vh;
+      }
+
+      body:not(.projection):not(.is-fullscreen) .eq {
+        padding: 7px 12px;
+        margin: 7px 0;
+      }
+
+      body:not(.projection):not(.is-fullscreen) .foot {
+        margin-top: 10px;
+      }
+    }
+
+    /* Tablet portrait & medium viewports */
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .figure svg {
+        max-height: 52vh;
+      }
+
+      header {
+        padding: 12px 16px;
+      }
+
+      main {
+        padding: 12px 16px 18px;
+      }
+    }
+
+    /* Mobile phones */
+    @media (max-width: 680px) {
+      body {
+        --base-size: 16px;
+        --math-scale: 1.18em;
+      }
+
+      body.projection,
+      body.is-fullscreen {
+        --base-size: 18px;
+        --math-scale: 1.24em;
+      }
+
+      header {
+        padding: 11px 12px;
+        gap: 10px;
+      }
+
+      .head-left {
+        width: 100%;
+        gap: 10px;
+      }
+
+      header small {
+        font-size: 11.5px;
+        letter-spacing: 0.8px;
+      }
+
+      header strong {
+        font-size: 17.5px;
+      }
+
+      .head-actions {
+        width: 100%;
+        gap: 6px;
+      }
+
+      header button,
+      header a.btn-link.action-btn {
+        font-size: 12.5px;
+        padding: 6px 9px;
+        flex: 0 1 auto;
+      }
+
+      main {
+        padding: 10px 10px 16px;
+      }
+
+      .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      .steps button {
+        font-size: 13.5px;
+        padding: 9px 4px;
+        min-height: 40px;
+      }
+
+      .panel,
+      .figure {
+        padding: 14px 13px;
+        border-radius: 12px;
+      }
+
+      h1 {
+        font-size: 22px;
+        margin: 6px 0 10px;
+      }
+
+      .figure svg {
+        max-height: none;
+      }
+
+      .legend {
+        gap: 10px;
+        font-size: 12.5px;
+      }
+
+      .slider-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .slider-row label {
+        font-size: 14px;
+        width: 100%;
+      }
+
+      .slider-row input[type="range"] {
+        width: 100%;
+        height: 10px;
+      }
+
+      .slider-row input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+      }
+
+      .preset-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .preset-row button {
+        font-size: 13px;
+        padding: 8px 6px;
+        min-height: 40px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+        gap: 7px;
+      }
+
+      .stat {
+        padding: 7px 8px;
+      }
+
+      .stat b {
+        font-size: 19px;
+      }
+
+      .reveal {
+        width: 100%;
+      }
+
+      .foot {
+        margin-top: 12px;
+      }
+
+      .foot button {
+        font-size: 14.5px;
+        padding: 9px 13px;
+      }
+
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    /* Print Handout */
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 12pt !important;
+        color: #000000 !important;
+        display: block;
+      }
+
+      header,
+      main {
+        display: none !important;
+      }
+
+      .printonly {
+        display: block !important;
+        padding: 8mm 10mm;
+        color: #000000;
+      }
+
+      .printonly h1 {
+        font-size: 20pt;
+        margin: 0 0 6pt;
+      }
+
+      .printonly h2 {
+        font-size: 14pt;
+        margin: 12pt 0 5pt;
+        border-bottom: 1px solid #cccccc;
+        padding-bottom: 3pt;
+      }
+
+      .printonly p {
+        line-height: 1.5;
+        margin: 5pt 0;
+      }
+
+      .printonly section {
+        break-inside: avoid;
+      }
+
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-left">
+      <a class="btn-link back-link" id="back-home" href="../index.html" aria-label="返回课件目录">← 目录</a>
+      <div class="head-title">
+        <small>高中数学 · 圆锥曲线 · 多选题讲评</small>
+        <strong>第 9 题｜焦点弦里的隐藏梯形</strong>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="js-only" id="teacher" aria-pressed="false">教师提示</button>
+      <button type="button" class="js-only" id="proj" aria-pressed="false" title="增大字号与图形对比度，适合教室投影（快捷键 P）">投影大字</button>
+      <button type="button" class="js-only" id="full" title="全屏演示（快捷键 F）">全屏</button>
+      <button type="button" class="js-only" onclick="window.print()">打印讲解</button>
+      <a class="btn-link action-btn" id="download-offline" href="./009-focal-chord-trapezoid.html" download="第9题-焦点弦里的隐藏梯形.html" title="下载单文件 HTML，无网络也能双击运行">下载离线版</a>
+      <span class="offline-pill hidden" id="offline-badge">离线独立版</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="nojs-banner" role="note">
+      <strong>静态阅读模式：</strong>当前查看器未运行 JavaScript，已为您自动展示完整几何示意图与全部六步讲解。如需拖动焦点弦进行动态演示，请使用 Chrome、Edge、Safari 或手机系统浏览器打开本页面。
+    </div>
+
+    <nav class="steps js-only" id="steps" aria-label="课堂步骤"></nav>
+
+    <div class="layout">
+      <section class="panel figure" aria-label="动态几何图形">
+        <div class="fig-top">
+          <div class="eyebrow" id="figtitle">焦点弦与隐藏梯形示意图</div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#245cbb"></i>抛物线 E</span>
+          <span><i class="dot" style="background:#b86b18"></i>焦点弦 AB</span>
+          <span><i class="dot" style="background:#087e82"></i><span id="legendextra">准线 / 水平底</span></span>
+        </div>
+        <div class="svg-frame">
+          <svg id="graph" viewBox="0 0 640 440" role="img" aria-label="抛物线焦点弦及其隐藏梯形几何关系">
+            <line x1="158.8" y1="401.0" x2="158.8" y2="39.0" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="158.8" y="246.3" font-size="13.5" fill="#62778c" text-anchor="middle">-2</text>
+            <line x1="209.5" y1="401.0" x2="209.5" y2="39.0" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="209.5" y="246.3" font-size="13.5" fill="#62778c" text-anchor="middle">-1</text>
+            <line x1="260.3" y1="401.0" x2="260.3" y2="39.0" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <line x1="311.1" y1="401.0" x2="311.1" y2="39.0" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="311.1" y="246.3" font-size="13.5" fill="#62778c" text-anchor="middle">1</text>
+            <line x1="361.9" y1="401.0" x2="361.9" y2="39.0" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="361.9" y="246.3" font-size="13.5" fill="#62778c" text-anchor="middle">2</text>
+            <line x1="412.7" y1="401.0" x2="412.7" y2="39.0" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="412.7" y="246.3" font-size="13.5" fill="#62778c" text-anchor="middle">3</text>
+            <line x1="463.5" y1="401.0" x2="463.5" y2="39.0" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="463.5" y="246.3" font-size="13.5" fill="#62778c" text-anchor="middle">4</text>
+            <line x1="151.1" y1="380.7" x2="488.9" y2="380.7" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="251.3" y="385.2" font-size="13.5" fill="#62778c" text-anchor="end">-3</text>
+            <line x1="151.1" y1="329.9" x2="488.9" y2="329.9" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="251.3" y="334.4" font-size="13.5" fill="#62778c" text-anchor="end">-2</text>
+            <line x1="151.1" y1="279.1" x2="488.9" y2="279.1" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="251.3" y="283.6" font-size="13.5" fill="#62778c" text-anchor="end">-1</text>
+            <line x1="151.1" y1="228.3" x2="488.9" y2="228.3" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <line x1="151.1" y1="177.6" x2="488.9" y2="177.6" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="251.3" y="182.1" font-size="13.5" fill="#62778c" text-anchor="end">1</text>
+            <line x1="151.1" y1="126.8" x2="488.9" y2="126.8" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="251.3" y="131.3" font-size="13.5" fill="#62778c" text-anchor="end">2</text>
+            <line x1="151.1" y1="76.0" x2="488.9" y2="76.0" stroke="#e3eaf1" stroke-width="1" stroke-linecap="round"/>
+            <text x="251.3" y="80.5" font-size="13.5" fill="#62778c" text-anchor="end">3</text>
+            <line x1="151.1" y1="228.3" x2="488.9" y2="228.3" stroke="#5a7086" stroke-width="1.7" stroke-linecap="round"/>
+            <line x1="260.3" y1="401.0" x2="260.3" y2="39.0" stroke="#5a7086" stroke-width="1.7" stroke-linecap="round"/>
+            <text x="498.9" y="220.3" fill="#3e556b" font-size="15.5" font-weight="600">x</text>
+            <text x="270.3" y="31.0" fill="#3e556b" font-size="15.5" font-weight="600">y</text>
+            <polygon points="361.9,84.7 285.7,300.2 209.5,300.2 209.5,84.7" fill="#0b9b9a" fill-opacity="0.16"/>
+            <polygon points="209.5,300.2 311.1,228.3 209.5,84.7" fill="#d99037" fill-opacity="0.32"/>
+            <line x1="209.5" y1="401.0" x2="209.5" y2="39.0" stroke="#087e82" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 5"/>
+            <path d="M407.1,401.0 L399.5,396.5 L392.1,391.9 L384.9,387.4 L377.9,382.9 L371.1,378.4 L364.6,373.9 L358.2,369.3 L352.0,364.8 L346.0,360.3 L340.2,355.8 L334.7,351.2 L329.3,346.7 L324.1,342.2 L319.2,337.7 L314.4,333.1 L309.8,328.6 L305.5,324.1 L301.3,319.5 L297.3,315.0 L293.6,310.5 L290.0,306.0 L286.6,301.4 L283.5,296.9 L280.5,292.4 L277.8,287.9 L275.2,283.4 L272.9,278.8 L270.7,274.3 L268.8,269.8 L267.0,265.3 L265.5,260.7 L264.2,256.2 L263.0,251.7 L262.1,247.1 L261.3,242.6 L260.8,238.1 L260.5,233.6 L260.3,229.1 L260.4,224.5 L260.7,220.0 L261.1,215.5 L261.8,211.0 L262.7,206.4 L263.8,201.9 L265.1,197.4 L266.5,192.8 L268.2,188.3 L270.1,183.8 L272.2,179.3 L274.5,174.8 L277.0,170.2 L279.6,165.7 L282.5,161.2 L285.6,156.6 L288.9,152.1 L292.4,147.6 L296.1,143.1 L300.0,138.5 L304.1,134.0 L308.4,129.5 L312.9,125.0 L317.6,120.4 L322.5,115.9 L327.7,111.4 L333.0,106.9 L338.5,102.3 L344.2,97.8 L350.1,93.3 L356.2,88.8 L362.5,84.3 L369.1,79.7 L375.8,75.2 L382.7,70.7 L389.8,66.2 L397.2,61.6 L404.7,57.1 L412.4,52.6 L420.3,48.0 L428.5,43.5 L436.8,39.0" stroke="#245cbb" fill="none" stroke-width="3.1" stroke-linecap="round"/>
+            <line x1="361.9" y1="84.7" x2="285.7" y2="300.2" stroke="#b86b18" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="361.9" y1="84.7" x2="209.5" y2="300.2" stroke="#7089a0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5"/>
+            <line x1="285.7" y1="300.2" x2="209.5" y2="84.7" stroke="#7089a0" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="5 5"/>
+            <line x1="361.9" y1="84.7" x2="209.5" y2="84.7" stroke="#087e82" stroke-width="2.9" stroke-linecap="round"/>
+            <line x1="285.7" y1="300.2" x2="209.5" y2="300.2" stroke="#087e82" stroke-width="2.9" stroke-linecap="round"/>
+            <line x1="209.5" y1="300.2" x2="311.1" y2="228.3" stroke="#b86b18" stroke-width="2" stroke-linecap="round"/>
+            <line x1="209.5" y1="84.7" x2="311.1" y2="228.3" stroke="#b86b18" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="361.9" cy="84.7" r="4.6" fill="#132d42" stroke="#fff" stroke-width="1.8"/>
+            <text x="372.9" y="73.7" font-size="19.5" font-weight="700" text-anchor="start" fill="#11263a" paint-order="stroke" stroke="#fafcfe" stroke-width="5">A</text>
+            <circle cx="285.7" cy="300.2" r="4.6" fill="#132d42" stroke="#fff" stroke-width="1.8"/>
+            <text x="296.7" y="321.2" font-size="19.5" font-weight="700" text-anchor="start" fill="#11263a" paint-order="stroke" stroke="#fafcfe" stroke-width="5">B</text>
+            <circle cx="209.5" cy="300.2" r="4.6" fill="#132d42" stroke="#fff" stroke-width="1.8"/>
+            <text x="196.5" y="321.2" font-size="19.5" font-weight="700" text-anchor="end" fill="#11263a" paint-order="stroke" stroke="#fafcfe" stroke-width="5">C</text>
+            <circle cx="209.5" cy="84.7" r="4.6" fill="#132d42" stroke="#fff" stroke-width="1.8"/>
+            <text x="196.5" y="73.7" font-size="19.5" font-weight="700" text-anchor="end" fill="#11263a" paint-order="stroke" stroke="#fafcfe" stroke-width="5">D</text>
+            <circle cx="260.3" cy="228.3" r="4.6" fill="#132d42" stroke="#fff" stroke-width="1.8"/>
+            <text x="250.3" y="248.3" font-size="19.5" font-weight="700" text-anchor="end" fill="#11263a" paint-order="stroke" stroke="#fafcfe" stroke-width="5">O</text>
+            <circle cx="311.1" cy="228.3" r="4.6" fill="#b86b18" stroke="#fff" stroke-width="1.8"/>
+            <text x="321.1" y="248.3" font-size="19.5" font-weight="700" text-anchor="start" fill="#9e580e" paint-order="stroke" stroke="#fafcfe" stroke-width="5">F</text>
+            <text x="203.5" y="32.0" font-size="15.5" font-weight="700" text-anchor="end" fill="#087e82">x = −1</text>
+          </svg>
+        </div>
+        <p class="mini nojs-only">图示取 D 项特例 <span class="math">t = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-rad">2</span></span></span>：水平底 AD ∥ BC 构成隐藏梯形 ABCD，橙色区域为 △CFD。</p>
+        <div class="controls js-only">
+          <div class="slider-row">
+            <label for="param">转动焦点弦</label>
+            <input id="param" type="range" min="-1.15" max="1.15" step="0.005" value="0.5" aria-label="调节焦点弦斜率参数">
+          </div>
+          <div class="preset-row">
+            <button type="button" id="vert">竖直特例</button>
+            <button type="button" id="dcase">D 项特例</button>
+            <button type="button" id="reset">复位</button>
+          </div>
+        </div>
+        <p class="mini js-only" id="paramtext"></p>
+        <div class="stats js-only" id="stats"></div>
+      </section>
+
+      <section class="panel" id="lesson" aria-live="polite">
+        <div class="static-step">
+          <div class="eyebrow">01 原题</div>
+          <h2>先读题，不急着算</h2>
+          <p>过抛物线 <span class="math">E：y<sup>2</sup> = 4x</span> 的焦点 F 的直线交抛物线于 A、B 两点，O 为坐标原点。直线 AO、BO 分别交准线于 C、D，则下列说法正确的是（　）。</p>
+          <div class="options">
+            <div class="option">A. 准线方程为 <span class="math">x = −1</span></div>
+            <div class="option">B. <span class="math">|AB| ≥ 8</span></div>
+            <div class="option">C. 四边形 ABCD 面积为 <span class="math">S<sub>1</sub></span>，△CFD 面积为 <span class="math">S<sub>2</sub></span>，则 <span class="math"><span class="frac"><span>S<sub>1</sub></span><span>S<sub>2</sub></span></span> ≥ 2</span></div>
+            <div class="option">D. 若 △ADF 与 △BCF 的面积之比为 4，则 △AOB 的面积为 <span class="math"><span class="frac"><span>3<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-rad">2</span></span></span><span>2</span></span></span></div>
+          </div>
+          <p><span class="answer">参考答案：A、C、D</span></p>
+        </div>
+
+        <div class="static-step">
+          <div class="eyebrow">02 A / B 项</div>
+          <h2>能用反例，就别硬算</h2>
+          <p>标准式 <span class="math">y<sup>2</sup> = 4x</span> 给出焦点 <span class="math">F(1, 0)</span>，准线 <span class="math">x = −1</span>，故 <span class="answer">A 正确</span>。</p>
+          <div class="eq math">取竖直焦点弦 x = 1：A(1, 2)，B(1, −2)<br>|AB| = 4 &lt; 8</div>
+          <p>一个合法反例足以否定全称命题，故 <span class="wrong">B 错误</span>。</p>
+        </div>
+
+        <div class="static-step">
+          <div class="eyebrow">03 关键结构</div>
+          <h2>找出那个隐藏的梯形</h2>
+          <p>过 F 的焦点弦可设为 <span class="math">x = 1 + ky</span>（水平轴仅一个交点已排除），联立得 <span class="math">y<sup>2</sup> − 4ky − 4 = 0</span>，故 <span class="math">y<sub>1</sub>y<sub>2</sub> = −4</span>。取 A 在 x 轴上方（否则可关于 x 轴对称），令 <span class="math">y<sub>1</sub> = 2t (t &gt; 0)</span>：</p>
+          <div class="eq math">A(t<sup>2</sup>, 2t)，B(t<sup>−2</sup>, −2/t)<br>C(−1, −2/t)，D(−1, 2t)</div>
+          <p class="key">所以 AD ∥ BC，且两边均水平！</p>
+        </div>
+
+        <div class="static-step">
+          <div class="eyebrow">04 C 项</div>
+          <h2>面积比：底和高都很简单</h2>
+          <div class="eq math">AD = t<sup>2</sup> + 1，BC = t<sup>−2</sup> + 1，CD = 2(t + 1/t)<br>令 u = t + 1/t ≥ 2，则 AD + BC = u<sup>2</sup></div>
+          <div class="eq math">S<sub>1</sub> = <span class="frac"><span>1</span><span>2</span></span> · u<sup>2</sup> · 2u = u<sup>3</sup><br>S<sub>2</sub> = <span class="frac"><span>1</span><span>2</span></span> · 2u · 2 = 2u<br><strong><span class="frac"><span>S<sub>1</sub></span><span>S<sub>2</sub></span></span> = <span class="frac"><span>u<sup>2</sup></span><span>2</span></span> ≥ 2</strong></div>
+          <p><span class="answer">C 正确。</span> <span class="math">t = 1</span> 时等号成立，此时四边形为矩形。</p>
+        </div>
+
+        <div class="static-step">
+          <div class="eyebrow">05 D 项</div>
+          <h2>同一个参数，解决面积比</h2>
+          <p>△ADF 以 AD 为底、高为 <span class="math">2t</span>；△BCF 以 BC 为底、高为 <span class="math">2/t</span>。</p>
+          <div class="eq math">S<sub>ADF</sub> = t(t<sup>2</sup> + 1)，S<sub>BCF</sub> = (1 + t<sup>−2</sup>) / t<br><span class="frac"><span>S<sub>ADF</sub></span><span>S<sub>BCF</sub></span></span> = t<sup>4</sup> = 4 ⇒ t = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-rad">2</span></span></div>
+          <p>用 OF 将 △AOB 分成两个三角形，共同底 <span class="math">OF = 1</span>：</p>
+          <div class="eq math">S<sub>AOB</sub> = <span class="frac"><span>1</span><span>2</span></span> · 1 · (2t + 2/t) = t + 1/t = <strong><span class="frac"><span>3<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-rad">2</span></span></span><span>2</span></span></strong></div>
+          <p><span class="answer">D 正确。</span></p>
+        </div>
+
+        <div class="static-step">
+          <div class="eyebrow">06 迁移与教学提示</div>
+          <h2>把一道题变成一种方法</h2>
+          <div class="eq">① 特例优先：反例否定全称命题。<br>② 韦达定理：找出固定乘积。<br>③ 图形结构：识别水平底和垂直高。<br>④ 统一参数：一套坐标服务所有选项。</div>
+          <div class="eq math">变式（面积比改为 9）：t<sup>4</sup> = 9 ⇒ t = <span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-rad">3</span></span>，S<sub>AOB</sub> = <span class="frac"><span>4<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-rad">3</span></span></span><span>3</span></span><br>最短焦点弦：|AB| = (t<sup>2</sup> + 1) + (t<sup>−2</sup> + 1) = u<sup>2</sup> ≥ 4</div>
+          <div class="notes"><b>教师提示</b>　建议用时 10—15 分钟。先引导学生用竖直反例否定 B，再通过韦达定理发现水平底 AD、BC，优先使用水平底与垂直高求面积，避免复杂距离公式。</div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="foot js-only">
+      <button type="button" id="prev">← 上一步</button>
+      <span class="page-meta" id="pageinfo"></span>
+      <button type="button" class="primary" id="next">下一步 →</button>
+    </footer>
+  </main>
+
+  <div class="printonly">
+    <h1>第 9 题｜焦点弦里的隐藏梯形</h1>
+    <p>教师讲解稿　　参考答案：A、C、D</p>
+    <section>
+      <h2>一、原题</h2>
+      <p>过抛物线 E：y² = 4x 焦点 F 的直线交抛物线于 A、B 两点，点 O 为坐标原点，直线 AO、BO 分别交抛物线的准线于 C、D，则下列说法正确的是（　）。</p>
+      <p>A. E 的准线方程为 x = −1。<br>B. |AB| ≥ 8。<br>C. 四边形 ABCD 的面积为 S₁，△CFD 的面积为 S₂，则 S₁/S₂ ≥ 2。<br>D. 若 △ADF 与 △BCF 的面积之比为 4，则 △AOB 的面积为 3√2/2。</p>
+    </section>
+    <section>
+      <h2>二、先用特例解决 A、B</h2>
+      <p>y² = 4x，F(1, 0)，准线 x = −1，故 A 正确。取焦点弦 x = 1，得到 A(1, 2)，B(1, −2)，|AB| = 4 ＜ 8，故 B 错误。</p>
+    </section>
+    <section>
+      <h2>三、发现梯形</h2>
+      <p>焦点弦必可写为 x = 1 + ky（水平轴仅与抛物线有一个交点，不合题意）。联立得 y² − 4ky − 4 = 0，故 y₁y₂ = −4。取 A 在 x 轴上方（若原 A 在下方，可将整个图形关于 x 轴反射）。令 y₁ = 2t，t ＞ 0，则 A(t², 2t)，B(t⁻², −2/t)。由 AO、BO 的斜率得 C(−1, −2/t)，D(−1, 2t)。所以 AD ∥ BC，二者均水平。</p>
+    </section>
+    <section>
+      <h2>四、C 项：梯形面积</h2>
+      <p>AD = t² + 1，BC = t⁻² + 1，CD = 2(t + 1/t)。令 u = t + 1/t ≥ 2。由梯形面积公式，S₁ = u³；△CFD 以 CD 为底，高为 2，故 S₂ = 2u。于是 S₁/S₂ = u²/2 ≥ 2，等号在 t = 1 时成立（此时为矩形，同一面积公式仍成立）。C 正确。</p>
+    </section>
+    <section>
+      <h2>五、D 项：同一参数贯穿</h2>
+      <p>△ADF 以 AD 为底，高为 2t，面积为 t(t² + 1)；△BCF 以 BC 为底，高为 2/t，面积为 (1 + t⁻²)/t。面积之比为 t⁴ = 4，因此 t = √2。由于 F 在线段 AB 上，△AOB = △AOF + △BOF，以 OF = 1 为共同底，面积为 t + 1/t = 3√2/2。D 正确。</p>
+    </section>
+    <section>
+      <h2>六、教学提示与变式</h2>
+      <p>先问 B 能不能用一个反例否定，再问怎样通过韦达定理找出固定关系。让学生先观察 AD、BC，再证明平行。面积优先寻找水平底、垂直高，不必使用复杂距离公式。变式：若面积比为 9，则 t = √3，△AOB 面积为 4√3/3；若求焦点弦最短长度，则 |AB| = (t + 1/t)² ≥ 4。</p>
+      <p>建议用时：10—15 分钟。变式答案可先遮住，留给学生独立完成。</p>
+    </section>
+  </div>
+
+  <script>
+    document.documentElement.classList.add('js-enabled');
+    const el = id => document.getElementById(id);
+    const F = (a, b) => `<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+    const M = x => `<span class="math">${x}</span>`;
+    const SQRT = x => `<span class="sqrt"><span class="sqrt-sign">√</span><span class="sqrt-rad">${x}</span></span>`;
+
+    // 检测当前是否为离线独立打开（如教室 U 盘直接双击）
+    (function setupEnvButtons() {
+      const isFile = window.location.protocol === 'file:';
+      const inLessonsDir = window.location.pathname.replace(/\\/g, '/').includes('/lessons/');
+      if (isFile) {
+        el('download-offline').classList.add('hidden');
+        el('offline-badge').classList.remove('hidden');
+        if (!inLessonsDir) {
+          el('back-home').classList.add('hidden');
+        }
+      }
+    })();
+
+    const lessons = [
+      {
+        tab: '01 原题',
+        title: '先读题，不急着算',
+        prompt: '观察图形：当焦点弦转动时，哪些量不变？',
+        body: `<p>过抛物线 ${M('E：y<sup>2</sup> = 4x')} 的焦点 F 的直线交抛物线于 A、B 两点，O 为坐标原点。直线 AO、BO 分别交准线于 C、D。</p>
+               <div class="options">
+                 <div class="option">A. 准线方程为 ${M('x = −1')}</div>
+                 <div class="option">B. ${M('|AB| ≥ 8')}</div>
+                 <div class="option">C. 四边形 ABCD 面积为 ${M('S<sub>1</sub>')}，△CFD 面积为 ${M('S<sub>2</sub>')}，则 ${M(F('S<sub>1</sub>', 'S<sub>2</sub>') + ' ≥ 2')}</div>
+                 <div class="option">D. 若 △ADF 与 △BCF 的面积之比为 4，则 △AOB 的面积为 ${M(F('3' + SQRT('2'), '2'))}</div>
+               </div>`,
+        reveal: '<p>先寻找能直接判断的选项，再找 C、D 共用的几何结构。注意：C 对应 AO，D 对应 BO。</p>',
+        notes: '建议 1 分钟。先不要公布答案。让学生指出 F、准线、A 与 C 的共线关系；本图约定 A 在上方，其他情形可整体镜像。'
+      },
+      {
+        tab: '02 A / B',
+        title: '能用反例，就别硬算',
+        prompt: '判断一个恒成立的不等式，必须证明它的最小值吗？',
+        body: `<p>标准式 ${M('y<sup>2</sup> = 4x')} 给出 ${M('F(1, 0)')}，准线 ${M('x = −1')}。</p>
+               <p>取竖直特例（点击左侧按钮），直线为 ${M('x = 1')}。</p>`,
+        reveal: `<div class="eq math">A(1, 2)，B(1, −2)<br>|AB| = 4 &lt; 8</div>
+                 <p><span class="answer">A 正确</span>；<span class="wrong">B 错误</span>。一个合法反例足以否定全称命题。</p>`,
+        notes: '建议 2 分钟。预判易错点：把焦准距或通径记错；看到不等式便机械求最值。点击竖直特例，让学生口算弦长。'
+      },
+      {
+        tab: '03 关键',
+        title: '找出那个隐藏的梯形',
+        prompt: '为什么 A、D 始终等高，B、C 也始终等高？',
+        body: `<p>过 F 的焦点弦可设为 ${M('x = 1 + ky')}（水平轴只有一个交点，已排除）。</p>
+               <div class="eq math">y<sup>2</sup> − 4ky − 4 = 0<br>y<sub>1</sub>y<sub>2</sub> = −4</div>
+               <p>设 ${M('y<sub>1</sub> = 2t (t &gt; 0)')}，于是 ${M('y<sub>2</sub> = −2/t')}。</p>
+               <div class="eq math">A(t<sup>2</sup>, 2t)，B(t<sup>−2</sup>, −2/t)</div>`,
+        reveal: `<p>由 AO、BO 的斜率分别为 ${M('2/t')}、${M('−2t')}，令 ${M('x = −1')}：</p>
+                 <div class="eq math">C(−1, −2/t)，D(−1, 2t)</div>
+                 <p class="key">所以 AD ∥ BC，且两边均水平！</p>`,
+        notes: '建议 3 分钟。关键是韦达定理给出纵坐标积；设 x=1+ky 能涵盖竖直弦。若学生把 C、D 对调，让他们沿 AO、BO 描线纠正。'
+      },
+      {
+        tab: '04 C 项',
+        title: '面积比：底和高都很简单',
+        prompt: '如果用梯形面积公式，两个底和高分别是什么？',
+        body: `<div class="eq math">AD = t<sup>2</sup> + 1，BC = t<sup>−2</sup> + 1<br>CD = 2(t + 1/t)</div>
+               <p>令 ${M('u = t + 1/t ≥ 2')}。梯形两底之和为 ${M('AD + BC = u<sup>2</sup>')}。</p>
+               <p>△CFD 以 CD 为底，F 到准线的距离为 2。</p>`,
+        reveal: `<div class="eq math">S<sub>1</sub> = ${F('1', '2')} · u<sup>2</sup> · 2u = u<sup>3</sup><br>S<sub>2</sub> = ${F('1', '2')} · 2u · 2 = 2u<br><strong>${F('S<sub>1</sub>', 'S<sub>2</sub>')} = ${F('u<sup>2</sup>', '2')} ≥ 2</strong></div>
+                 <p><span class="answer">C 正确。</span> ${M('t = 1')} 时等号成立，此时四边形为矩形。</p>`,
+        notes: '建议 2—3 分钟。易错：用 AB、CD 作梯形底；将 F 到准线的距离误写为 1；基本不等式漏掉 t＞0。让学生先观察着色面积。'
+      },
+      {
+        tab: '05 D 项',
+        title: '同一个参数，解决面积比',
+        prompt: '两个三角形能否都选水平边作底？',
+        body: `<p>△ADF 以 AD 为底、高为 ${M('2t')}；△BCF 以 BC 为底、高为 ${M('2/t')}。</p>
+               <div class="eq math">S<sub>ADF</sub> = t(t<sup>2</sup> + 1)<br>S<sub>BCF</sub> = (1 + t<sup>−2</sup>) / t</div>`,
+        reveal: `<div class="eq math">${F('S<sub>ADF</sub>', 'S<sub>BCF</sub>')} = t<sup>4</sup> = 4 ⇒ t = ${SQRT('2')}</div>
+                 <p>F 在线段 AB 上，用 OF 将 △AOB 分成两个三角形，共同底 ${M('OF = 1')}。</p>
+                 <div class="eq math">S<sub>AOB</sub> = ${F('1', '2')} · 1 · (2t + 2/t)<br>= t + 1/t = <strong>${F('3' + SQRT('2'), '2')}</strong></div>
+                 <p class="answer">D 正确。</p>`,
+        notes: '建议 3 分钟。面积比并非底之比：两个三角形的高也不同。最后利用 OF 分割，避免复杂的三角形面积公式。点击 D 项特例检验数值。'
+      },
+      {
+        tab: '06 迁移',
+        title: '把一道题变成一种方法',
+        prompt: '如果把 D 项的面积比 4 改成 9，△AOB 的面积是多少？',
+        body: `<p><span class="answer">答案：A、C、D</span></p>
+               <div class="eq">① 特例优先：反例否定全称命题。<br>② 韦达定理：找出固定乘积。<br>③ 图形结构：识别水平底和垂直高。<br>④ 统一参数：一套坐标服务所有选项。</div>
+               <p>进阶：焦点弦的最短长度是多少？</p>`,
+        reveal: `<div class="eq math">t<sup>4</sup> = 9 ⇒ t = ${SQRT('3')}<br>S<sub>AOB</sub> = t + 1/t = ${F('4' + SQRT('3'), '3')}</div>
+                 <div class="eq math">|AB| = |AF| + |BF|<br>= (t<sup>2</sup> + 1) + (t<sup>−2</sup> + 1) = u<sup>2</sup> ≥ 4</div>`,
+        notes: '建议 2 分钟。要求学生先独立写，再揭示答案。追问：如果改用 y = k(x − 1)，哪一种合法焦点弦会被漏掉？答案：竖直弦。'
+      }
+    ];
+
+    let page = 0;
+    let revealed = false;
+    let teacher = false;
+    let projection = false;
+    let t = Math.exp(0.5);
+
+    const stepsEl = el('steps');
+    lessons.forEach((l, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = l.tab;
+      b.onclick = () => go(i);
+      stepsEl.appendChild(b);
+    });
+
+    function updateSliderVisual() {
+      const input = el('param');
+      const min = parseFloat(input.min);
+      const max = parseFloat(input.max);
+      const val = parseFloat(input.value);
+      const pct = ((val - min) / (max - min)) * 100;
+      input.style.background = `linear-gradient(90deg, #087e82 0%, #087e82 ${pct}%, #d7e2ec ${pct}%, #d7e2ec 100%)`;
+
+      el('vert').classList.toggle('is-active', Math.abs(t - 1) < 0.008);
+      el('dcase').classList.toggle('is-active', Math.abs(t - Math.SQRT2) < 0.012);
+    }
+
+    function go(i) {
+      page = Math.max(0, Math.min(lessons.length - 1, i));
+      revealed = false;
+      if (page === 1) setT(1, false);
+      if (page === 4) setT(Math.SQRT2, false);
+      render();
+    }
+
+    function setT(v, redraw = true) {
+      t = v;
+      el('param').value = Math.log(t);
+      updateSliderVisual();
+      if (redraw) draw();
+    }
+
+    function render() {
+      const l = lessons[page];
+      el('lesson').innerHTML = `
+        <div class="eyebrow">STEP 0${page + 1} / 0${lessons.length}</div>
+        <h1>${l.title}</h1>
+        <div class="prompt">${l.prompt}</div>
+        ${l.body}
+        <button type="button" class="reveal primary" id="reveal" aria-expanded="${revealed}">${revealed ? '收起讲解 ↑' : '揭示讲解 ↓'}</button>
+        <div id="solution" class="${revealed ? '' : 'hidden'}">${l.reveal}</div>
+        <div class="notes ${teacher ? '' : 'hidden'}"><b>教师提示</b>　${l.notes}</div>
+      `;
+
+      el('reveal').onclick = () => {
+        revealed = !revealed;
+        render();
+      };
+
+      [...stepsEl.children].forEach((b, i) => {
+        b.classList.toggle('active', i === page);
+        b.setAttribute('aria-current', i === page ? 'step' : 'false');
+      });
+
+      el('pageinfo').innerHTML = `${page + 1} / ${lessons.length}<span class="kbd-hint">　·　← → 翻页　空格揭示</span>`;
+      el('prev').disabled = page === 0;
+      el('next').disabled = page === lessons.length - 1;
+
+      const tBtn = el('teacher');
+      tBtn.textContent = teacher ? '隐藏教师提示' : '教师提示';
+      tBtn.classList.toggle('active-toggle', teacher);
+      tBtn.setAttribute('aria-pressed', String(teacher));
+
+      const pBtn = el('proj');
+      pBtn.textContent = projection ? '退出投影大字' : '投影大字';
+      pBtn.classList.toggle('active-toggle', projection);
+      pBtn.setAttribute('aria-pressed', String(projection));
+
+      updateSliderVisual();
+      draw();
+    }
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function draw() {
+      const A = [t * t, 2 * t];
+      const B = [1 / (t * t), -2 / t];
+      const C = [-1, -2 / t];
+      const D = [-1, 2 * t];
+      const O = [0, 0];
+      const Foc = [1, 0];
+      const u = t + 1 / t;
+
+      const isBig = projection || Boolean(document.fullscreenElement);
+      const xmax = Math.max(4.5, A[0] + 0.85, B[0] + 0.85);
+      const xmin = -2.15;
+      const ymin = Math.min(-3.4, B[1] - 0.9);
+      const ymax = Math.max(3.4, A[1] + 0.9);
+
+      const s = Math.min(548 / (xmax - xmin), 362 / (ymax - ymin));
+      const ox = 320 - (s * (xmax + xmin)) / 2;
+      const oy = 220 + (s * (ymax + ymin)) / 2;
+      const X = x => ox + s * x;
+      const Y = y => oy - s * y;
+      const pt = p => `${X(p[0]).toFixed(2)},${Y(p[1]).toFixed(2)}`;
+
+      const line = (a, b, c, w = 2, d = '') =>
+        `<line x1="${X(a[0]).toFixed(2)}" y1="${Y(a[1]).toFixed(2)}" x2="${X(b[0]).toFixed(2)}" y2="${Y(b[1]).toFixed(2)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${d ? ' stroke-dasharray="' + d + '"' : ''}/>`;
+
+      const poly = (arr, c, opacity) =>
+        `<polygon points="${arr.map(pt).join(' ')}" fill="${c}" fill-opacity="${opacity}" stroke="none"/>`;
+
+      const tickStep = s < 32 ? 2 : 1;
+      const tickFont = isBig ? 14.5 : 13.5;
+      const axisFont = isBig ? 17 : 15.5;
+      const labelFont = isBig ? 21 : 19.5;
+      const strokeBoost = isBig ? 0.55 : 0;
+
+      let g = '';
+
+      // Grid & ticks
+      for (let x = Math.ceil(xmin); x <= xmax; x++) {
+        g += line([x, ymin], [x, ymax], '#e3eaf1', 1);
+        if (x !== 0 && x % tickStep === 0) {
+          g += `<text x="${X(x).toFixed(1)}" y="${(Y(0) + 18).toFixed(1)}" font-size="${tickFont}" fill="#62778c" text-anchor="middle" paint-order="stroke" stroke="#fafcfe" stroke-width="3.5" stroke-linejoin="round">${x}</text>`;
+        }
+      }
+
+      for (let y = Math.ceil(ymin); y <= ymax; y++) {
+        g += line([xmin, y], [xmax, y], '#e3eaf1', 1);
+        if (y !== 0 && y % tickStep === 0) {
+          g += `<text x="${(X(0) - 9).toFixed(1)}" y="${(Y(y) + 4.5).toFixed(1)}" font-size="${tickFont}" fill="#62778c" text-anchor="end" paint-order="stroke" stroke="#fafcfe" stroke-width="3.5" stroke-linejoin="round">${y}</text>`;
+        }
+      }
+
+      // Axes
+      g += line([xmin, 0], [xmax, 0], '#5a7086', 1.7 + strokeBoost * 0.4);
+      g += line([0, ymin], [0, ymax], '#5a7086', 1.7 + strokeBoost * 0.4);
+      g += `<text x="${clamp(X(xmax) + 10, 20, 626).toFixed(1)}" y="${(Y(0) - 8).toFixed(1)}" fill="#3e556b" font-size="${axisFont}" font-weight="600">x</text>`;
+      g += `<text x="${(X(0) + 10).toFixed(1)}" y="${clamp(Y(ymax) - 8, 18, 420).toFixed(1)}" fill="#3e556b" font-size="${axisFont}" font-weight="600">y</text>`;
+
+      // Shaded polygons by lesson step
+      if (page === 3 && revealed) {
+        g += poly([A, B, C, D], '#0b9b9a', 0.19) + poly([C, Foc, D], '#d99037', 0.42);
+      }
+      if (page === 4) {
+        g += poly([A, D, Foc], '#0b9b9a', 0.25) + poly([B, C, Foc], '#e29b3f', 0.31);
+      }
+      if (page === 4 && revealed) {
+        g += poly([A, O, B], '#245cbb', 0.13);
+      }
+
+      // Directrix x = -1
+      g += line([-1, ymin], [-1, ymax], '#087e82', 2.2 + strokeBoost, '7 5');
+
+      // Parabola y^2 = 4x
+      let p = '';
+      const lo = Math.max(ymin, -2 * Math.sqrt(xmax));
+      const hi = Math.min(ymax, 2 * Math.sqrt(xmax));
+      for (let i = 0; i <= 240; i++) {
+        const y = lo + ((hi - lo) * i) / 240;
+        p += (i ? 'L' : 'M') + pt([(y * y) / 4, y]) + ' ';
+      }
+      g += `<path d="${p}" stroke="#245cbb" fill="none" stroke-width="${3.1 + strokeBoost}" stroke-linecap="round"/>`;
+
+      // Focal chord AB & lines AO-C, BO-D
+      g += line(A, B, '#b86b18', 3.2 + strokeBoost);
+      g += line(A, C, '#7089a0', 1.8 + strokeBoost * 0.4, '5 5');
+      g += line(B, D, '#7089a0', 1.8 + strokeBoost * 0.4, '5 5');
+
+      // Hidden trapezoid horizontal bases
+      if (page >= 2) {
+        g += line(A, D, '#087e82', 2.9 + strokeBoost) + line(B, C, '#087e82', 2.9 + strokeBoost);
+      }
+
+      if (page === 3 && revealed) {
+        g += line(C, Foc, '#b86b18', 2.1 + strokeBoost * 0.5)
+          + line(D, Foc, '#b86b18', 2.1 + strokeBoost * 0.5)
+          + line([-1, 0], Foc, '#b86b18', 2.3 + strokeBoost * 0.5, '4 3');
+      }
+
+      if (page === 4) {
+        g += line(D, Foc, '#087e82', 2.2 + strokeBoost * 0.5) + line(C, Foc, '#b86b18', 2.2 + strokeBoost * 0.5);
+        if (revealed) {
+          g += line(O, Foc, '#245cbb', 3.4 + strokeBoost);
+        }
+      }
+
+      // Points & labels (with smart clamping inside viewBox)
+      const points = [
+        ['A', A, 11, -11],
+        ['B', B, 11, 21],
+        ['C', C, -13, 21],
+        ['D', D, -13, -11],
+        ['O', O, -10, 20],
+        ['F', Foc, 10, 20]
+      ];
+
+      for (const [name, z, dx, dy] of points) {
+        const cx = X(z[0]);
+        const cy = Y(z[1]);
+        const tx = clamp(cx + dx, dx < 0 ? 22 : 16, dx < 0 ? 624 : 618);
+        const ty = clamp(cy + dy, 22, 426);
+        const fill = name === 'F' ? '#b86b18' : '#132d42';
+        g += `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${isBig ? 5.2 : 4.6}" fill="${fill}" stroke="#ffffff" stroke-width="1.8"/>`;
+        g += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${labelFont}" font-weight="700" text-anchor="${dx < 0 ? 'end' : 'start'}" fill="${name === 'F' ? '#9e580e' : '#11263a'}" paint-order="stroke" stroke="#fafcfe" stroke-width="5" stroke-linejoin="round">${name}</text>`;
+      }
+
+      // Directrix equation label
+      const dirX = clamp(X(-1) - 6, 56, 620);
+      const dirY = clamp(Y(ymax) - 7, 20, 420);
+      g += `<text x="${dirX.toFixed(1)}" y="${dirY.toFixed(1)}" font-size="${axisFont}" font-weight="700" text-anchor="end" fill="#087e82" paint-order="stroke" stroke="#fafcfe" stroke-width="4.5" stroke-linejoin="round">x = −1</text>`;
+
+      el('graph').innerHTML = g;
+      el('figtitle').textContent = [
+        '观察焦点弦',
+        '竖直焦点弦与反例',
+        '观察两组等高点',
+        '梯形与 △CFD',
+        '△ADF 与 △BCF',
+        '拖动检验结论'
+      ][page];
+
+      el('legendextra').textContent = page >= 2 ? '准线 / 水平底' : '准线';
+      el('paramtext').textContent =
+        page >= 2
+          ? `当前 t ≈ ${t.toFixed(3)}；拖动改变焦点弦，图形等比例自动缩放。`
+          : '拖动滑块，观察焦点弦的连续变化（图形等比例缩放）。';
+
+      const data =
+        page === 0 || (page === 2 && !revealed)
+          ? []
+          : page === 1
+            ? [['|AB|', u * u]]
+            : page === 2
+              ? [['y₁y₂', -4], ['yA − yD', 0], ['yB − yC', 0]]
+              : page === 3 && revealed
+                ? [['S₁', u * u * u], ['S₂', 2 * u], ['S₁ / S₂', (u * u) / 2]]
+                : page === 4 && revealed
+                  ? [['面积比', t ** 4], ['S△AOB', u], ['t', t]]
+                  : page === 5 && revealed
+                    ? [['|AB|', u * u], ['面积比', t ** 4], ['S△AOB', u]]
+                    : [];
+
+      el('stats').classList.toggle('hidden', !data.length);
+      el('stats').innerHTML = data
+        .map(([n, v]) => `<div class="stat"><small>${n}</small><b>${v.toFixed(3)}</b></div>`)
+        .join('');
+    }
+
+    function toggleFullscreen() {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      } else if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function syncFullscreenState() {
+      const isFull = Boolean(document.fullscreenElement);
+      document.body.classList.toggle('is-fullscreen', isFull);
+      const fullBtn = el('full');
+      fullBtn.textContent = isFull ? '退出全屏' : '全屏';
+      fullBtn.classList.toggle('active-toggle', isFull);
+      draw();
+    }
+
+    el('param').oninput = e => {
+      t = Math.exp(+e.target.value);
+      updateSliderVisual();
+      draw();
+    };
+
+    el('vert').onclick = () => setT(1);
+    el('dcase').onclick = () => setT(Math.SQRT2);
+    el('reset').onclick = () => setT(Math.exp(0.5));
+    el('prev').onclick = () => go(page - 1);
+    el('next').onclick = () => go(page + 1);
+
+    el('teacher').onclick = () => {
+      teacher = !teacher;
+      render();
+    };
+
+    el('proj').onclick = () => {
+      projection = !projection;
+      document.body.classList.toggle('projection', projection);
+      render();
+    };
+
+    el('full').onclick = toggleFullscreen;
+    document.addEventListener('fullscreenchange', syncFullscreenState);
+
+    document.addEventListener('keydown', e => {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        go(page + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(page - 1);
+      } else if (e.code === 'Space' && tag !== 'BUTTON' && tag !== 'A') {
+        e.preventDefault();
+        revealed = !revealed;
+        render();
+      } else if (e.key === 'p' || e.key === 'P') {
+        projection = !projection;
+        document.body.classList.toggle('projection', projection);
+        render();
+      } else if (e.key === 't' || e.key === 'T') {
+        teacher = !teacher;
+        render();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

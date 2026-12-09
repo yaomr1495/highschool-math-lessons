@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高中数学交互课件库｜备课与课堂动态演示</title>
+  <meta name="description" content="面向高中数学教师的轻量交互式教学课件网站，支持课堂大屏投影、动态几何演示与单文件离线运行。">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img class="brand-icon" src="assets/favicon.svg" alt="" width="38" height="38">
+        <div>
+          <span class="brand-title">高中数学交互课件库</span>
+          <span class="brand-sub">备课 · 课堂动态演示 · 离线可用</span>
+        </div>
+      </a>
+      <nav class="header-nav" aria-label="站内导航">
+        <a href="#catalog">课件目录</a>
+        <a href="#guide">课堂使用说明</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">高中数学 · 交互式课堂工具</span>
+        <h1>把关键几何结构，直接搬上教室大屏</h1>
+        <p>面向高中数学备课与课堂讲评的轻量静态课件站。零登录、零外链依赖，适配手机、平板、电脑及教室投影大屏，每份课件均可下载为独立离线 HTML 文件。</p>
+      </div>
+      <div class="hero-metrics" aria-label="课件库概况">
+        <div class="metric-box">
+          <strong id="metric-lessons">1</strong>
+          <span>交互课件</span>
+        </div>
+        <div class="metric-box">
+          <strong id="metric-topics">1</strong>
+          <span>教学专题</span>
+        </div>
+        <div class="metric-box">
+          <strong>100%</strong>
+          <span>支持离线运行</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="catalog" aria-label="课件目录">
+      <div class="nojs-notice">当前查看器未启用 JavaScript，已展示静态课件目录。直接点击下方课件即可浏览静态完整讲解；如需动态拖动与搜索筛选，请在 Chrome、Edge 或系统浏览器中打开。</div>
+      <div class="toolbar js-only">
+        <div class="filter-group" id="topic-filters" role="group" aria-label="按专题筛选"></div>
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+          </svg>
+          <input id="search-input" type="search" placeholder="搜索题号、标题或知识点…" aria-label="搜索课件">
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>课件目录</h2>
+        <span class="section-meta" id="result-count">共 1 节交互课件</span>
+      </div>
+
+      <div class="lesson-grid" id="lesson-grid">
+        <article class="lesson-card">
+          <div class="card-preview">
+            <div class="card-badges">
+              <span class="topic-badge">圆锥曲线 · 多选题讲评</span>
+              <span class="code-badge">第 9 题 · 10–15 分钟</span>
+            </div>
+            <a href="lessons/009-focal-chord-trapezoid.html" aria-label="打开课件：焦点弦里的隐藏梯形">
+              <svg viewBox="0 0 360 180" role="img" aria-label="抛物线焦点弦与隐藏梯形示意图">
+                <rect width="360" height="180" rx="8" fill="#fafcfe"/>
+                <line x1="20" y1="92" x2="342" y2="92" stroke="#9ab0c4" stroke-width="1.2"/>
+                <line x1="138" y1="14" x2="138" y2="168" stroke="#9ab0c4" stroke-width="1.2"/>
+                <line x1="88" y1="14" x2="88" y2="168" stroke="#087e82" stroke-width="1.8" stroke-dasharray="5 4"/>
+                <polygon points="274,30 156,128 88,128 88,30" fill="#087e82" fill-opacity="0.12"/>
+                <polygon points="88,30 188,92 88,128" fill="#d99037" fill-opacity="0.22"/>
+                <path d="M 326 16 Q 138 50 138 92 Q 138 134 326 168" fill="none" stroke="#245cbb" stroke-width="2.6"/>
+                <line x1="274" y1="30" x2="88" y2="30" stroke="#087e82" stroke-width="2.2"/>
+                <line x1="156" y1="128" x2="88" y2="128" stroke="#087e82" stroke-width="2.2"/>
+                <line x1="274" y1="30" x2="88" y2="128" stroke="#7890a5" stroke-width="1.3" stroke-dasharray="4 4"/>
+                <line x1="156" y1="128" x2="88" y2="30" stroke="#7890a5" stroke-width="1.3" stroke-dasharray="4 4"/>
+                <line x1="274" y1="30" x2="156" y2="128" stroke="#b86b18" stroke-width="2.6"/>
+                <circle cx="188" cy="92" r="3.8" fill="#b86b18" stroke="#fff" stroke-width="1.3"/>
+                <circle cx="274" cy="30" r="3.6" fill="#172d42" stroke="#fff" stroke-width="1.3"/>
+                <circle cx="156" cy="128" r="3.6" fill="#172d42" stroke="#fff" stroke-width="1.3"/>
+                <circle cx="88" cy="128" r="3.6" fill="#172d42" stroke="#fff" stroke-width="1.3"/>
+                <circle cx="88" cy="30" r="3.6" fill="#172d42" stroke="#fff" stroke-width="1.3"/>
+                <text x="282" y="28" font-size="13" font-weight="700" fill="#172d42">A</text>
+                <text x="164" y="140" font-size="13" font-weight="700" fill="#172d42">B</text>
+                <text x="72" y="139" font-size="13" font-weight="700" fill="#172d42">C</text>
+                <text x="72" y="28" font-size="13" font-weight="700" fill="#172d42">D</text>
+                <text x="195" y="106" font-size="13" font-weight="700" fill="#b86b18">F</text>
+                <text x="95" y="19" font-size="11.5" font-weight="600" text-anchor="start" fill="#087e82">x = −1</text>
+              </svg>
+            </a>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">
+              <a href="lessons/009-focal-chord-trapezoid.html">第 9 题｜焦点弦里的隐藏梯形</a>
+            </h3>
+            <p class="card-summary">过抛物线 y² = 4x 焦点的弦与准线交点构成隐藏梯形。通过动态拖动焦点弦，直观发现水平底与垂直高，用统一参数高效贯通四个选项。</p>
+            <div class="card-tags">
+              <span class="meta-pill">6 步课堂节奏</span>
+              <span class="meta-pill">动态几何演示</span>
+              <span class="meta-pill">教师提示 + 打印稿</span>
+              <span class="meta-pill">高二 / 高三复习</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="lessons/009-focal-chord-trapezoid.html">打开交互课件</a>
+              <a class="btn btn-secondary" href="lessons/009-focal-chord-trapezoid.html" download="第9题-焦点弦里的隐藏梯形.html">下载离线版</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="guide-section" id="guide" aria-label="课堂使用说明">
+      <div class="section-head">
+        <h2>备课与课堂使用说明</h2>
+        <span class="section-meta">专为教室投影、一体机与移动端优化</span>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span class="guide-num">01 大屏演示</span>
+          <h3>投影大字与全屏教学</h3>
+          <p>课件顶部提供「全屏」与「大字投影」模式，增大公式、文字与图形标注对比度；支持键盘 <code>←</code> <code>→</code> 翻页与 <code>空格</code> 揭示讲解。</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-num">02 断网无忧</span>
+          <h3>单文件离线直接打开</h3>
+          <p>点击任一课件的「下载离线版」即可保存独立 <code>.html</code> 文件，拷入 U 盘后在教室电脑无网络环境下双击浏览器即可完整交互与打印。</p>
+        </article>
+        <article class="guide-card">
+          <span class="guide-num">03 长期维护</span>
+          <h3>轻量结构方便持续扩展</h3>
+          <p>新增题目只需将独立课件放入 <code>lessons/</code> 目录，并在 <code>assets/js/catalog.js</code> 追加一条目录项即可自动展示与检索。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>高中数学交互课件库 · 免费开放 · 无需登录</span>
+      <span>纯静态零外链构建，适配教室大屏、平板与手机端</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
