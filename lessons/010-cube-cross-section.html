@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>正方体截面｜高中数学立体几何教具</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%23132d42'/%3E%3Cpolygon points='32,10 52,21 52,43 32,54 12,43 12,21' stroke='%239ec1d8' stroke-width='2.4' fill='none'/%3E%3Cpolygon points='22,16 42,16 52,32 42,48 22,48 12,32' fill='%23087e82' fill-opacity='0.48' stroke='%235ce1e6' stroke-width='2.6'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #eef3f7;
+      --paper: #ffffff;
+      --navy: #132d42;
+      --ink: #13283c;
+      --muted: #52677b;
+      --teal: #087e82;
+      --teal-dark: #066366;
+      --teal-soft: #e6f5f5;
+      --amber: #b86b18;
+      --line: #d4dfe9;
+      --line-strong: #b9c9d8;
+      --radius: 13px;
+      --panel-w: 332px;
+      --ui-size: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      font-size: var(--ui-size);
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button,
+    input,
+    a.btn-link {
+      font: inherit;
+    }
+
+    button,
+    a.btn-link {
+      cursor: pointer;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 9px;
+      padding: 8px 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      line-height: 1.2;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover,
+    a.btn-link:hover {
+      background: #eaf4f6;
+      border-color: #8eb2b9;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a.btn-link:focus-visible {
+      outline: 3px solid #e7a348;
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .back-link {
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #eef5fb;
+      border-color: rgba(255, 255, 255, 0.25);
+      padding: 6px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+    }
+
+    header small {
+      display: block;
+      color: #bdd0e0;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      line-height: 1.2;
+    }
+
+    header strong {
+      display: block;
+      font-size: clamp(18px, 1.8vw, 22px);
+      line-height: 1.22;
+      margin-top: 1px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    header button,
+    header a.action-btn {
+      font-size: 13.5px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(189, 209, 224, 0.42);
+      padding: 7px 12px;
+      white-space: nowrap;
+    }
+
+    header button:hover,
+    header a.action-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+
+    header button.active-toggle {
+      background: var(--teal);
+      border-color: #4ecbd0;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .offline-pill {
+      font-size: 12px;
+      color: #a8e6e8;
+      background: rgba(8, 126, 130, 0.3);
+      border: 1px solid rgba(140, 225, 227, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Progressive enhancement (No-JS Android viewer fallback) */
+    .js-only {
+      display: none !important;
+    }
+
+    html.js-enabled .js-only {
+      display: revert !important;
+    }
+
+    html.js-enabled .workspace.js-only {
+      display: grid !important;
+    }
+
+    html.js-enabled .head-actions button.js-only {
+      display: inline-flex !important;
+    }
+
+    html.js-enabled .nojs-fallback {
+      display: none !important;
+    }
+
+    .nojs-fallback {
+      max-width: 780px;
+      margin: 20px auto;
+      padding: 0 14px 28px;
+    }
+
+    .nojs-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .nojs-banner {
+      background: var(--teal-soft);
+      border: 1px solid #b6dfe0;
+      border-left: 4px solid var(--teal);
+      border-radius: 9px;
+      padding: 10px 13px;
+      font-size: 14px;
+      color: #103645;
+      margin-bottom: 14px;
+    }
+
+    .nojs-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      background: #f9fbfd;
+      border: 1px solid #e2eaf2;
+    }
+
+    /* Main interactive workspace: Canvas-first */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--panel-w);
+      gap: 14px;
+      padding: 14px 18px 16px;
+      max-width: 1920px;
+      width: 100%;
+      margin: 0 auto;
+      min-height: 0;
+    }
+
+    /* 3D Stage */
+    .stage-wrap {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 520px;
+      height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 10px rgba(19, 45, 66, 0.04);
+    }
+
+    #scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      background: #fafcfe;
+    }
+
+    #scene.dragging {
+      cursor: grabbing;
+    }
+
+    /* Minimal HUD overlays inside stage */
+    .hud-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line-strong);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 8px 14px;
+      box-shadow: 0 4px 14px rgba(19, 45, 66, 0.08);
+      pointer-events: none;
+      max-width: calc(100% - 28px);
+    }
+
+    .hud-badge.is-degenerate {
+      border-left-color: var(--amber);
+    }
+
+    .hud-badge.is-empty {
+      border-left-color: #7c90a4;
+    }
+
+    .hud-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* True-shape 2D orthographic view inset (截面正视图) */
+    .ortho-box {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: 230px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--line-strong);
+      border-radius: 11px;
+      box-shadow: 0 6px 20px rgba(19, 45, 66, 0.12);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ortho-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      background: #f2f6fa;
+      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .ortho-head span:last-child {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+
+    #orthoCanvas {
+      width: 100%;
+      height: 196px;
+      display: block;
+      background: #ffffff;
+    }
+
+    .stage-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      font-size: 12.5px;
+      color: #61778c;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(212, 223, 233, 0.9);
+      border-radius: 999px;
+      padding: 4px 10px;
+      pointer-events: none;
+    }
+
+    /* Control Panel */
+    .controls-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: calc(100vh - 96px);
+      overflow-y: auto;
+      box-shadow: 0 2px 10px rgba(19, 45, 66, 0.04);
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ctrl-group + .ctrl-group {
+      padding-top: 14px;
+      border-top: 1px solid #e6edf4;
+    }
+
+    .group-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Preset buttons */
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-color: var(--line-strong);
+      background: #f9fbfd;
+    }
+
+    .preset-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(8, 126, 130, 0.22);
+    }
+
+    .preset-btn.active:hover {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+    }
+
+    /* Sliders */
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14.5px;
+    }
+
+    .slider-head label {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .slider-val {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13.5px;
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: var(--teal-soft);
+      padding: 1px 7px;
+      border-radius: 6px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #d7e2ec;
+      outline: none;
+      cursor: pointer;
+      touch-action: pan-y;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(19, 45, 66, 0.28);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(19, 45, 66, 0.28);
+      cursor: pointer;
+    }
+
+    /* Switch toggles */
+    .toggle-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .toggle-chip {
+      min-height: 40px;
+      font-size: 14px;
+      padding: 7px 9px;
+      justify-content: flex-start;
+      gap: 8px;
+      background: #f9fbfd;
+      border-color: var(--line-strong);
+      color: var(--muted);
+    }
+
+    .toggle-chip .check-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 2px solid #9ab0c4;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: inline-block;
+      position: relative;
+    }
+
+    .toggle-chip.on {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .toggle-chip.on .check-dot {
+      background: var(--teal);
+      border-color: var(--teal);
+    }
+
+    .toggle-chip.on .check-dot::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 0px;
+      width: 4px;
+      height: 8px;
+      border: solid #ffffff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    /* Quick view & reset row */
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #e6edf4;
+    }
+
+    .action-row button {
+      min-height: 42px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Projection / Fullscreen mode (教室投影高对比大字模式) */
+    body.projection,
+    body.is-fullscreen {
+      --panel-w: 368px;
+      --ui-size: 17px;
+      --bg: #e7eef5;
+    }
+
+    body.projection header,
+    body.is-fullscreen header {
+      padding: 9px 22px;
+    }
+
+    body.projection .workspace,
+    body.is-fullscreen .workspace {
+      padding: 12px 18px 14px;
+    }
+
+    body.projection .stage-wrap,
+    body.is-fullscreen .stage-wrap,
+    body.projection .controls-panel,
+    body.is-fullscreen .controls-panel {
+      height: calc(100vh - 86px);
+    }
+
+    body.projection .hud-title,
+    body.is-fullscreen .hud-title {
+      font-size: 24px;
+    }
+
+    body.projection .hud-sub,
+    body.is-fullscreen .hud-sub {
+      font-size: 15px;
+    }
+
+    body.projection .ortho-box,
+    body.is-fullscreen .ortho-box {
+      width: 276px;
+    }
+
+    body.projection #orthoCanvas,
+    body.is-fullscreen #orthoCanvas {
+      height: 232px;
+    }
+
+    body.projection .preset-btn,
+    body.is-fullscreen .preset-btn {
+      min-height: 48px;
+      font-size: 17px;
+    }
+
+    body.projection .toggle-chip,
+    body.is-fullscreen .toggle-chip {
+      min-height: 44px;
+      font-size: 15.5px;
+    }
+
+    body.projection input[type="range"]::-webkit-slider-thumb,
+    body.is-fullscreen input[type="range"]::-webkit-slider-thumb {
+      width: 28px;
+      height: 28px;
+    }
+
+    /* Tablet & Mobile Portrait */
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        padding: 10px 12px 16px;
+        gap: 10px;
+      }
+
+      .stage-wrap {
+        height: 54vh;
+        min-height: 340px;
+        max-height: 560px;
+      }
+
+      .controls-panel {
+        height: auto;
+        overflow: visible;
+        padding: 14px;
+        gap: 14px;
+      }
+
+      body.projection .stage-wrap,
+      body.is-fullscreen .stage-wrap {
+        height: 56vh;
+      }
+
+      body.projection .controls-panel,
+      body.is-fullscreen .controls-panel {
+        height: auto;
+      }
+
+      .ortho-box {
+        width: 176px;
+        right: 10px;
+        bottom: 10px;
+      }
+
+      #orthoCanvas {
+        height: 152px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      header {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .head-left {
+        width: 100%;
+        gap: 10px;
+      }
+
+      header strong {
+        font-size: 18px;
+      }
+
+      .head-actions {
+        width: 100%;
+        gap: 6px;
+      }
+
+      header button,
+      header a.action-btn {
+        font-size: 12.5px;
+        padding: 6px 9px;
+      }
+
+      .workspace {
+        padding: 8px 8px 16px;
+      }
+
+      .stage-wrap {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        border-radius: 11px;
+      }
+
+      #scene {
+        height: 320px;
+      }
+
+      .hud-badge {
+        position: static;
+        max-width: none;
+        border: none;
+        border-bottom: 1px solid var(--line);
+        border-left: 4px solid var(--teal);
+        border-radius: 0;
+        box-shadow: none;
+        padding: 8px 12px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .hud-title {
+        font-size: 16.5px;
+      }
+
+      .hud-sub {
+        font-size: 12.5px;
+        margin-top: 0;
+      }
+
+      .stage-hint {
+        display: none;
+      }
+
+      .ortho-box {
+        position: static;
+        width: 100%;
+        border: none;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .ortho-head {
+        padding: 6px 12px;
+        font-size: 12.5px;
+      }
+
+      .ortho-head span:last-child {
+        display: inline;
+      }
+
+      #orthoCanvas {
+        height: 156px;
+      }
+
+      .preset-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .preset-btn {
+        font-size: 14px;
+        padding: 8px 4px;
+        min-height: 42px;
+      }
+
+      input[type="range"] {
+        height: 10px;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-left">
+      <a class="btn-link back-link" id="back-home" href="../index.html" aria-label="返回课件目录">← 目录</a>
+      <div>
+        <small>高中数学 · 立体几何 · 交互教具</small>
+        <strong>正方体截面</strong>
+      </div>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="js-only" id="btn-reset-top" title="恢复初始视角与截平面（快捷键 R）">复位</button>
+      <button type="button" class="js-only" id="btn-proj" aria-pressed="false" title="教室投影大字高对比模式（快捷键 P）">投影大字</button>
+      <button type="button" class="js-only" id="btn-full" title="全屏演示（快捷键 F）">全屏</button>
+      <a class="btn-link action-btn" id="download-offline" href="./010-cube-cross-section.html" download="正方体截面-立体几何交互教具.html" title="下载单文件 HTML，无网络也能双击运行">下载离线版</a>
+      <span class="offline-pill hidden" id="offline-badge">离线独立版</span>
+    </div>
+  </header>
+
+  <!-- No-JS static fallback for Android HTML Viewers -->
+  <div class="nojs-fallback">
+    <div class="nojs-card">
+      <div class="nojs-banner">
+        <strong>静态示意图模式：</strong>当前查看器未运行 JavaScript，无法自由旋转与拖动截平面。请使用 Chrome、Edge、Safari 或系统浏览器打开本文件以进行 3D 动态演示。
+      </div>
+      <svg viewBox="0 0 640 420" role="img" aria-label="正方体及其正六边形截面静态示意图">
+        <rect width="640" height="420" fill="#fafcfe"/>
+        <!-- Back hidden edges -->
+        <line x1="210" y1="255" x2="210" y2="95" stroke="#8da3b8" stroke-width="2" stroke-dasharray="7 6"/>
+        <line x1="210" y1="255" x2="128" y2="316" stroke="#8da3b8" stroke-width="2" stroke-dasharray="7 6"/>
+        <line x1="210" y1="255" x2="386" y2="255" stroke="#8da3b8" stroke-width="2" stroke-dasharray="7 6"/>
+        <!-- Regular hexagon cross-section -->
+        <polygon points="298,95 386,175 345,285 216,316 128,236 169,125" fill="#087e82" fill-opacity="0.26" stroke="#087e82" stroke-width="3.2"/>
+        <!-- Visible cube edges -->
+        <line x1="128" y1="156" x2="304" y2="156" stroke="#17324a" stroke-width="2.6"/>
+        <line x1="304" y1="156" x2="386" y2="95" stroke="#17324a" stroke-width="2.6"/>
+        <line x1="386" y1="95" x2="210" y2="95" stroke="#17324a" stroke-width="2.6"/>
+        <line x1="210" y1="95" x2="128" y2="156" stroke="#17324a" stroke-width="2.6"/>
+        <line x1="128" y1="156" x2="128" y2="316" stroke="#17324a" stroke-width="2.6"/>
+        <line x1="304" y1="156" x2="304" y2="316" stroke="#17324a" stroke-width="2.6"/>
+        <line x1="386" y1="95" x2="386" y2="255" stroke="#17324a" stroke-width="2.6"/>
+        <line x1="128" y1="316" x2="304" y2="316" stroke="#17324a" stroke-width="2.6"/>
+        <line x1="304" y1="316" x2="386" y2="255" stroke="#17324a" stroke-width="2.6"/>
+        <!-- Vertices labels -->
+        <text x="112" y="328" font-size="18" font-weight="700" fill="#132d42">A</text>
+        <text x="310" y="330" font-size="18" font-weight="700" fill="#132d42">B</text>
+        <text x="394" y="262" font-size="18" font-weight="700" fill="#132d42">C</text>
+        <text x="195" y="250" font-size="18" font-weight="700" fill="#687f94">D</text>
+        <text x="104" y="154" font-size="18" font-weight="700" fill="#132d42">A₁</text>
+        <text x="310" y="152" font-size="18" font-weight="700" fill="#132d42">B₁</text>
+        <text x="393" y="96" font-size="18" font-weight="700" fill="#132d42">C₁</text>
+        <text x="194" y="88" font-size="18" font-weight="700" fill="#132d42">D₁</text>
+        <!-- True-shape mini hexagon -->
+        <rect x="448" y="128" width="166" height="166" rx="10" fill="#ffffff" stroke="#c5d3e0" stroke-width="1.5"/>
+        <text x="531" y="152" font-size="14" font-weight="700" text-anchor="middle" fill="#132d42">正六边形截面正视图</text>
+        <polygon points="531,170 573,194 573,242 531,266 489,242 489,194" fill="#087e82" fill-opacity="0.22" stroke="#087e82" stroke-width="2.8"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Interactive 3D Workspace -->
+  <main class="workspace js-only">
+    <section class="stage-wrap" aria-label="正方体三维截面视图">
+      <div class="hud-badge" id="hud-badge" aria-live="polite">
+        <div class="hud-title" id="hud-title">六边形（6 边）</div>
+        <div class="hud-sub" id="hud-sub">过 6 条棱中点 · 正六边形</div>
+      </div>
+
+      <canvas id="scene" aria-label="可拖拽旋转的正方体与截面三维画布"></canvas>
+
+      <div class="stage-hint" id="stage-hint">拖拽旋转视角 · 滚轮缩放</div>
+
+      <div class="ortho-box" id="ortho-box" aria-label="截面正视图">
+        <div class="ortho-head">
+          <span>截面正视图</span>
+          <span>真实形状</span>
+        </div>
+        <canvas id="orthoCanvas"></canvas>
+      </div>
+    </section>
+
+    <aside class="controls-panel" aria-label="截平面与显示控制">
+      <div class="ctrl-group">
+        <div class="group-label"><span>典型截面预设</span></div>
+        <div class="preset-grid" id="presets">
+          <button type="button" class="preset-btn" data-preset="tri">三角形</button>
+          <button type="button" class="preset-btn" data-preset="quad">四边形</button>
+          <button type="button" class="preset-btn" data-preset="pent">五边形</button>
+          <button type="button" class="preset-btn active" data-preset="hex">六边形</button>
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="group-label"><span>截平面调节</span></div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="sl-d">截平面位置 d</label>
+            <span class="slider-val" id="val-d">0.00</span>
+          </div>
+          <input id="sl-d" type="range" min="-1.85" max="1.85" step="0.005" value="0">
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="sl-theta">水平转向 θ</label>
+            <span class="slider-val" id="val-theta">45°</span>
+          </div>
+          <input id="sl-theta" type="range" min="0" max="360" step="0.5" value="45">
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <label for="sl-phi">倾斜角 φ</label>
+            <span class="slider-val" id="val-phi">54.7°</span>
+          </div>
+          <input id="sl-phi" type="range" min="0" max="90" step="0.1" value="54.7">
+        </div>
+      </div>
+
+      <div class="ctrl-group">
+        <div class="group-label"><span>视图显示</span></div>
+        <div class="toggle-list">
+          <button type="button" class="toggle-chip on" id="tog-count" aria-pressed="true"><i class="check-dot"></i>截面边数</button>
+          <button type="button" class="toggle-chip on" id="tog-labels" aria-pressed="true"><i class="check-dot"></i>顶点标记</button>
+          <button type="button" class="toggle-chip on" id="tog-ortho" aria-pressed="true"><i class="check-dot"></i>截面正视图</button>
+          <button type="button" class="toggle-chip on" id="tog-plane" aria-pressed="true"><i class="check-dot"></i>截平面</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button type="button" id="btn-reset-view">重置视角</button>
+        <button type="button" id="btn-reset-all">全部复位</button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    document.documentElement.classList.add('js-enabled');
+
+    (function () {
+      const el = id => document.getElementById(id);
+
+      // 离线打开环境检测
+      (function setupEnv() {
+        const isFile = window.location.protocol === 'file:';
+        const inLessons = window.location.pathname.replace(/\\/g, '/').includes('/lessons/');
+        if (isFile) {
+          el('download-offline').classList.add('hidden');
+          el('offline-badge').classList.remove('hidden');
+          if (!inLessons) el('back-home').classList.add('hidden');
+        }
+      })();
+
+      // ================================================================
+      // 1. 正方体几何定义：标准教材命名 ABCD-A₁B₁C₁D₁，边长 = 2，中心在原点
+      //    坐标系：x 向前左，y 向右，z 向上（右手系：DA × DC = DD₁）
+      // ================================================================
+      const CUBE_VERTS = [
+        { name: 'A',  p: [ 1, -1, -1] }, // 0
+        { name: 'B',  p: [ 1,  1, -1] }, // 1
+        { name: 'C',  p: [-1,  1, -1] }, // 2
+        { name: 'D',  p: [-1, -1, -1] }, // 3
+        { name: 'A₁', p: [ 1, -1,  1] }, // 4
+        { name: 'B₁', p: [ 1,  1,  1] }, // 5
+        { name: 'C₁', p: [-1,  1,  1] }, // 6
+        { name: 'D₁', p: [-1, -1,  1] }  // 7
+      ];
+
+      // 6 个面（外法向量 n，固定坐标轴 axis 与符号 sign，顶点索引按逆时针）
+      const CUBE_FACES = [
+        { id: 0, name: 'x=+1', axis: 0, sign:  1, n: [ 1,  0,  0], verts: [0, 1, 5, 4] }, // 前面 ABB₁A₁
+        { id: 1, name: 'x=-1', axis: 0, sign: -1, n: [-1,  0,  0], verts: [2, 3, 7, 6] }, // 后面 CDD₁C₁
+        { id: 2, name: 'y=+1', axis: 1, sign:  1, n: [ 0,  1,  0], verts: [1, 2, 6, 5] }, // 右面 BCC₁B₁
+        { id: 3, name: 'y=-1', axis: 1, sign: -1, n: [ 0, -1,  0], verts: [3, 0, 4, 7] }, // 左面 DAA₁D₁
+        { id: 4, name: 'z=+1', axis: 2, sign:  1, n: [ 0,  0,  1], verts: [4, 5, 6, 7] }, // 上面 A₁B₁C₁D₁
+        { id: 5, name: 'z=-1', axis: 2, sign: -1, n: [ 0,  0, -1], verts: [3, 2, 1, 0] }  // 下面 ABCD
+      ];
+
+      // 12 条棱及其相邻的两个面索引
+      const CUBE_EDGES = [
+        { a: 0, b: 1, faces: [0, 5] }, // AB
+        { a: 1, b: 2, faces: [2, 5] }, // BC
+        { a: 2, b: 3, faces: [1, 5] }, // CD
+        { a: 3, b: 0, faces: [3, 5] }, // DA
+        { a: 4, b: 5, faces: [0, 4] }, // A₁B₁
+        { a: 5, b: 6, faces: [2, 4] }, // B₁C₁
+        { a: 6, b: 7, faces: [1, 4] }, // C₁D₁
+        { a: 7, b: 4, faces: [3, 4] }, // D₁A₁
+        { a: 0, b: 4, faces: [0, 3] }, // AA₁
+        { a: 1, b: 5, faces: [0, 2] }, // BB₁
+        { a: 2, b: 6, faces: [1, 2] }, // CC₁
+        { a: 3, b: 7, faces: [1, 3] }  // DD₁
+      ];
+
+      // 4 个典型课堂预设（全部严格核验边数与最小顶点距离）
+      const PRESETS = {
+        tri:  { theta: 45, phi: 54.7356, d: 0.85 }, // 正三角形（切 B₁ 相邻三棱）
+        quad: { theta: 28, phi: 26,      d: 0.00 }, // 平行四边形（切四条侧棱）
+        pent: { theta: 45, phi: 42,      d: 0.47 }, // 五边形（切五面，最小顶点距 > 0.26）
+        hex:  { theta: 45, phi: 54.7356, d: 0.00 }  // 正六边形（过六条棱中点）
+      };
+
+      // ================================================================
+      // 2. 向量工具与状态
+      // ================================================================
+      const DEG = Math.PI / 180;
+      const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+      const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+      const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+      const scale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
+      const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+      const cross = (a, b) => [
+        a[1] * b[2] - a[2] * b[1],
+        a[2] * b[0] - a[0] * b[2],
+        a[0] * b[1] - a[1] * b[0]
+      ];
+      const norm = a => {
+        const l = Math.hypot(a[0], a[1], a[2]) || 1;
+        return [a[0] / l, a[1] / l, a[2] / l];
+      };
+
+      const DEFAULT_VIEW = { yaw: 34 * DEG, pitch: 23 * DEG, zoom: 1.0 };
+
+      const state = {
+        theta: PRESETS.hex.theta,
+        phi: PRESETS.hex.phi,
+        d: PRESETS.hex.d,
+        activePreset: 'hex',
+        yaw: DEFAULT_VIEW.yaw,
+        pitch: DEFAULT_VIEW.pitch,
+        zoom: DEFAULT_VIEW.zoom,
+        showCount: true,
+        showLabels: true,
+        showOrtho: true,
+        showPlane: true,
+        projection: false
+      };
+
+      // 构造无奇点的截平面正交标架 (u, v, n)
+      function getPlaneFrame(thetaDeg, phiDeg) {
+        const th = thetaDeg * DEG;
+        const ph = phiDeg * DEG;
+        const n = [Math.sin(ph) * Math.cos(th), Math.sin(ph) * Math.sin(th), Math.cos(ph)];
+        const u = [-Math.sin(th), Math.cos(th), 0];
+        const v = [-Math.cos(ph) * Math.cos(th), -Math.cos(ph) * Math.sin(th), Math.sin(ph)];
+        return { n, u, v };
+      }
+
+      // ================================================================
+      // 3. 精确截面求解（正确处理顶点、棱、表面重合与空集）
+      // ================================================================
+      function computeCrossSection(thetaDeg, phiDeg, d) {
+        const { n, u, v } = getPlaneFrame(thetaDeg, phiDeg);
+        const EPS_PLANE = 1e-5;
+        const EPS_MERGE = 6e-4;
+        const EPS_COLLINEAR = 2e-4;
+        const EPS_AREA = 5e-4;
+
+        const signed = CUBE_VERTS.map(vt => dot(n, vt.p) - d);
+        const rawPts = [];
+
+        // 与 12 条棱求交
+        for (let i = 0; i < CUBE_EDGES.length; i++) {
+          const e = CUBE_EDGES[i];
+          const sA = signed[e.a];
+          const sB = signed[e.b];
+          const pA = CUBE_VERTS[e.a].p;
+          const pB = CUBE_VERTS[e.b].p;
+
+          const onA = Math.abs(sA) <= EPS_PLANE;
+          const onB = Math.abs(sB) <= EPS_PLANE;
+
+          if (onA && onB) {
+            rawPts.push({ p: pA.slice(), cubeVertex: e.a });
+            rawPts.push({ p: pB.slice(), cubeVertex: e.b });
+          } else if (onA) {
+            rawPts.push({ p: pA.slice(), cubeVertex: e.a });
+          } else if (onB) {
+            rawPts.push({ p: pB.slice(), cubeVertex: e.b });
+          } else if ((sA > 0 && sB < 0) || (sA < 0 && sB > 0)) {
+            const t = sA / (sA - sB);
+            const pt = [
+              pA[0] + t * (pB[0] - pA[0]),
+              pA[1] + t * (pB[1] - pA[1]),
+              pA[2] + t * (pB[2] - pA[2])
+            ];
+            rawPts.push({ p: pt, cubeVertex: -1 });
+          }
+        }
+
+        // 去重与顶点吸附，防止重复点或微小数值抖动
+        const clusters = [];
+        for (const item of rawPts) {
+          let merged = false;
+          for (const c of clusters) {
+            if (dist(item.p, c.p) < EPS_MERGE) {
+              c.count += 1;
+              if (item.cubeVertex >= 0) {
+                c.cubeVertex = item.cubeVertex;
+                c.p = CUBE_VERTS[item.cubeVertex].p.slice();
+              } else if (c.cubeVertex < 0) {
+                c.p = [
+                  c.p[0] + (item.p[0] - c.p[0]) / c.count,
+                  c.p[1] + (item.p[1] - c.p[1]) / c.count,
+                  c.p[2] + (item.p[2] - c.p[2]) / c.count
+                ];
+              }
+              merged = true;
+              break;
+            }
+          }
+          if (!merged) {
+            // 若非常接近正方体顶点则吸附到精确顶点
+            let snapped = item.cubeVertex;
+            let pos = item.p.slice();
+            if (snapped < 0) {
+              for (let k = 0; k < CUBE_VERTS.length; k++) {
+                if (dist(pos, CUBE_VERTS[k].p) < EPS_MERGE) {
+                  snapped = k;
+                  pos = CUBE_VERTS[k].p.slice();
+                  break;
+                }
+              }
+            }
+            clusters.push({ p: pos, cubeVertex: snapped, count: 1 });
+          }
+        }
+
+        if (clusters.length === 0) {
+          return { kind: 'none', points: [], uv: [], edges: [], n, u, v, onCubeFace: -1, vertexHits: 0 };
+        }
+
+        if (clusters.length === 1) {
+          const p0 = clusters[0].p;
+          return {
+            kind: 'vertex',
+            points: clusters,
+            uv: [[dot(p0, u), dot(p0, v)]],
+            edges: [],
+            n, u, v,
+            onCubeFace: -1,
+            vertexHits: clusters[0].cubeVertex >= 0 ? 1 : 0
+          };
+        }
+
+        // 投影到截平面局部坐标系 (u, v)
+        const withUV = clusters.map(c => ({
+          ...c,
+          uv: [dot(c.p, u), dot(c.p, v)]
+        }));
+
+        // 退化为一条棱（只有 2 个点）
+        if (withUV.length === 2) {
+          return {
+            kind: 'edge',
+            points: withUV,
+            uv: withUV.map(x => x.uv),
+            edges: [{ a: 0, b: 1, faces: findSharedFaces(withUV[0].p, withUV[1].p) }],
+            n, u, v,
+            onCubeFace: -1,
+            vertexHits: withUV.filter(x => x.cubeVertex >= 0).length
+          };
+        }
+
+        // 质心极角排序（凸多边形逆时针有序）
+        let cu = 0, cv = 0;
+        for (const item of withUV) {
+          cu += item.uv[0];
+          cv += item.uv[1];
+        }
+        cu /= withUV.length;
+        cv /= withUV.length;
+        withUV.sort((a, b) => Math.atan2(a.uv[1] - cv, a.uv[0] - cu) - Math.atan2(b.uv[1] - cv, b.uv[0] - cu));
+
+        // 去除共线多余顶点
+        const clean = [];
+        for (let i = 0; i < withUV.length; i++) {
+          const prev = withUV[(i - 1 + withUV.length) % withUV.length].uv;
+          const curr = withUV[i].uv;
+          const next = withUV[(i + 1) % withUV.length].uv;
+          const cr = Math.abs((curr[0] - prev[0]) * (next[1] - curr[1]) - (curr[1] - prev[1]) * (next[0] - curr[0]));
+          if (cr > EPS_COLLINEAR) {
+            clean.push(withUV[i]);
+          }
+        }
+
+        // 计算 2D 面积检验退化情况
+        let area2 = 0;
+        for (let i = 0; i < clean.length; i++) {
+          const a = clean[i].uv;
+          const b = clean[(i + 1) % clean.length].uv;
+          area2 += a[0] * b[1] - b[0] * a[1];
+        }
+        const area = Math.abs(area2) * 0.5;
+
+        if (clean.length < 3 || area < EPS_AREA) {
+          // 找到最远两点作为退化线段
+          let bestA = withUV[0], bestB = withUV[1], maxD = -1;
+          for (let i = 0; i < withUV.length; i++) {
+            for (let j = i + 1; j < withUV.length; j++) {
+              const dd = dist(withUV[i].p, withUV[j].p);
+              if (dd > maxD) {
+                maxD = dd;
+                bestA = withUV[i];
+                bestB = withUV[j];
+              }
+            }
+          }
+          if (maxD < EPS_MERGE) {
+            return {
+              kind: 'vertex',
+              points: [bestA],
+              uv: [bestA.uv],
+              edges: [],
+              n, u, v,
+              onCubeFace: -1,
+              vertexHits: bestA.cubeVertex >= 0 ? 1 : 0
+            };
+          }
+          return {
+            kind: 'edge',
+            points: [bestA, bestB],
+            uv: [bestA.uv, bestB.uv],
+            edges: [{ a: 0, b: 1, faces: findSharedFaces(bestA.p, bestB.p) }],
+            n, u, v,
+            onCubeFace: -1,
+            vertexHits: [bestA, bestB].filter(x => x.cubeVertex >= 0).length
+          };
+        }
+
+        // 检查是否整体与正方体某一表面重合
+        let onCubeFace = -1;
+        for (const f of CUBE_FACES) {
+          const allOn = clean.every(pt => Math.abs(pt.p[f.axis] - f.sign) < 2e-3);
+          if (allOn) {
+            onCubeFace = f.id;
+            break;
+          }
+        }
+
+        // 记录截面每条边落在正方体的哪几个面上（用于精确实线/虚线判断）
+        const edges = [];
+        for (let i = 0; i < clean.length; i++) {
+          const j = (i + 1) % clean.length;
+          edges.push({
+            a: i,
+            b: j,
+            faces: findSharedFaces(clean[i].p, clean[j].p)
+          });
+        }
+
+        const vertexHits = clean.filter(x => x.cubeVertex >= 0).length;
+
+        return {
+          kind: 'polygon',
+          sides: clean.length,
+          points: clean,
+          uv: clean.map(x => x.uv),
+          edges,
+          area,
+          n, u, v,
+          onCubeFace,
+          vertexHits
+        };
+      }
+
+      function findSharedFaces(p1, p2) {
+        const res = [];
+        const TOL = 3e-3;
+        for (const f of CUBE_FACES) {
+          if (Math.abs(p1[f.axis] - f.sign) < TOL && Math.abs(p2[f.axis] - f.sign) < TOL) {
+            res.push(f.id);
+          }
+        }
+        return res;
+      }
+
+      // ================================================================
+      // 4. 相机投影（柔和透视，保留清晰立体感且几乎无畸变）
+      // ================================================================
+      function getCamera(width, height) {
+        const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+        const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+        // 相机位置在半径 camDist 的球面上，看向原点
+        const camDist = 9.2;
+        const eye = [
+          camDist * cp * cy,
+          camDist * cp * sy,
+          camDist * sp
+        ];
+        const forward = norm(scale(eye, -1));
+        const worldUp = [0, 0, 1];
+        const right = norm(cross(forward, worldUp));
+        const up = cross(right, forward);
+
+        const baseScale = Math.min(width, height) * 0.24 * state.zoom;
+        const cx = width * 0.5;
+        const cyScreen = height * 0.51;
+
+        function project(p) {
+          const rel = sub(p, eye);
+          const zCam = dot(rel, forward); // 正值表示在相机前方
+          const xCam = dot(rel, right);
+          const yCam = dot(rel, up);
+          const k = (camDist / Math.max(1.5, zCam)) * baseScale;
+          return {
+            x: cx + xCam * k,
+            y: cyScreen - yCam * k,
+            depth: zCam,
+            scale: k
+          };
+        }
+
+        return { eye, forward, right, up, project, baseScale };
+      }
+
+      // ================================================================
+      // 5. 主 3D 画布绘制（实线在前、虚线在后、半透明截平面、真实截面）
+      // ================================================================
+      const sceneCanvas = el('scene');
+      const orthoCanvas = el('orthoCanvas');
+      const sctx = sceneCanvas.getContext('2d');
+      const octx = orthoCanvas.getContext('2d');
+
+      function resizeCanvas(canvas) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const rect = canvas.getBoundingClientRect();
+        const w = Math.max(1, Math.round(rect.width));
+        const h = Math.max(1, Math.round(rect.height));
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+        return { w, h, dpr };
+      }
+
+      function drawScene(sec) {
+        const { w, h, dpr } = resizeCanvas(sceneCanvas);
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sctx.clearRect(0, 0, w, h);
+
+        const isBig = state.projection || Boolean(document.fullscreenElement);
+        const strokeBoost = isBig ? 0.65 : 0;
+        const cam = getCamera(w, h);
+
+        // 柔和背景微网格，提升教室投影空间感但不喧宾夺主
+        sctx.fillStyle = '#fafcfe';
+        sctx.fillRect(0, 0, w, h);
+
+        const projVerts = CUBE_VERTS.map(vt => cam.project(vt.p));
+
+        // 判断正方体 6 个面是否朝向相机（凸体精确可见性）
+        const faceFront = CUBE_FACES.map(f => {
+          const faceCenter = [
+            f.axis === 0 ? f.sign : 0,
+            f.axis === 1 ? f.sign : 0,
+            f.axis === 2 ? f.sign : 0
+          ];
+          const toEye = sub(cam.eye, faceCenter);
+          return dot(f.n, toEye) > 0;
+        });
+
+        // 1) 正方体极淡面填充（按深度排序，仅帮助空间体积辨认）
+        const facesSorted = CUBE_FACES.map((f, idx) => {
+          const avgDepth = f.verts.reduce((acc, vi) => acc + projVerts[vi].depth, 0) / 4;
+          return { f, idx, avgDepth, front: faceFront[idx] };
+        }).sort((a, b) => b.avgDepth - a.avgDepth);
+
+        for (const item of facesSorted) {
+          if (!item.front) continue;
+          sctx.beginPath();
+          item.f.verts.forEach((vi, k) => {
+            const pv = projVerts[vi];
+            if (k === 0) sctx.moveTo(pv.x, pv.y);
+            else sctx.lineTo(pv.x, pv.y);
+          });
+          sctx.closePath();
+          // 顶部略亮，侧面柔和，呈现清晰立体感
+          const shade = item.f.id === 4 ? 'rgba(218, 232, 245, 0.24)' : item.f.id === 0 ? 'rgba(194, 214, 234, 0.16)' : 'rgba(176, 200, 224, 0.14)';
+          sctx.fillStyle = shade;
+          sctx.fill();
+        }
+
+        // 2) 半透明截平面薄片（可选开关）
+        if (state.showPlane) {
+          const R = 1.95;
+          const centerOnPlane = scale(sec.n, state.d);
+          const corners3D = [
+            add(centerOnPlane, add(scale(sec.u, -R), scale(sec.v, -R))),
+            add(centerOnPlane, add(scale(sec.u,  R), scale(sec.v, -R))),
+            add(centerOnPlane, add(scale(sec.u,  R), scale(sec.v,  R))),
+            add(centerOnPlane, add(scale(sec.u, -R), scale(sec.v,  R)))
+          ];
+          const corners2D = corners3D.map(p => cam.project(p));
+          sctx.beginPath();
+          corners2D.forEach((p, i) => (i === 0 ? sctx.moveTo(p.x, p.y) : sctx.lineTo(p.x, p.y)));
+          sctx.closePath();
+          sctx.fillStyle = sec.kind === 'polygon' ? 'rgba(8, 126, 130, 0.085)' : 'rgba(184, 107, 24, 0.075)';
+          sctx.fill();
+          sctx.strokeStyle = sec.kind === 'polygon' ? 'rgba(8, 126, 130, 0.36)' : 'rgba(184, 107, 24, 0.42)';
+          sctx.lineWidth = 1.4 + strokeBoost * 0.4;
+          sctx.setLineDash([6, 5]);
+          sctx.stroke();
+          sctx.setLineDash([]);
+        }
+
+        // 3) 正方体背面隐藏棱（教科书标准虚线）
+        sctx.strokeStyle = isBig ? '#6d859c' : '#859bb0';
+        sctx.lineWidth = 1.85 + strokeBoost * 0.5;
+        sctx.setLineDash([7, 6]);
+        sctx.lineCap = 'round';
+        for (const e of CUBE_EDGES) {
+          const visible = faceFront[e.faces[0]] || faceFront[e.faces[1]];
+          if (visible) continue;
+          const pa = projVerts[e.a], pb = projVerts[e.b];
+          sctx.beginPath();
+          sctx.moveTo(pa.x, pa.y);
+          sctx.lineTo(pb.x, pb.y);
+          sctx.stroke();
+        }
+        sctx.setLineDash([]);
+
+        // 4) 截面本体绘制（多边形 / 退化棱 / 退化单顶点）
+        const secProj = sec.points.map(pt => cam.project(pt.p));
+
+        if (sec.kind === 'polygon') {
+          const isCoplanar = sec.onCubeFace >= 0;
+          // 截面填充
+          sctx.beginPath();
+          secProj.forEach((p, i) => (i === 0 ? sctx.moveTo(p.x, p.y) : sctx.lineTo(p.x, p.y)));
+          sctx.closePath();
+          sctx.fillStyle = isCoplanar ? 'rgba(184, 107, 24, 0.25)' : 'rgba(8, 126, 130, 0.27)';
+          sctx.fill();
+
+          // 截面边界：落在背面上的边用虚线，落在正面上的边用粗实线
+          const edgeColor = isCoplanar ? '#b86b18' : '#067377';
+          for (const se of sec.edges) {
+            const pa = secProj[se.a], pb = secProj[se.b];
+            const edgeVisible = se.faces.length === 0 || se.faces.some(fid => faceFront[fid]);
+            sctx.beginPath();
+            sctx.moveTo(pa.x, pa.y);
+            sctx.lineTo(pb.x, pb.y);
+            sctx.strokeStyle = edgeColor;
+            sctx.lineWidth = (edgeVisible ? 3.5 : 2.7) + strokeBoost;
+            sctx.setLineDash(edgeVisible ? [] : [7, 5]);
+            sctx.lineCap = 'round';
+            sctx.stroke();
+          }
+          sctx.setLineDash([]);
+        } else if (sec.kind === 'edge' && secProj.length === 2) {
+          sctx.beginPath();
+          sctx.moveTo(secProj[0].x, secProj[0].y);
+          sctx.lineTo(secProj[1].x, secProj[1].y);
+          sctx.strokeStyle = '#c46a10';
+          sctx.lineWidth = 4.6 + strokeBoost;
+          sctx.lineCap = 'round';
+          sctx.stroke();
+        }
+
+        // 5) 正方体正面可见棱（深蓝黑实线，最后叠加保持棱边锐利）
+        sctx.strokeStyle = isBig ? '#0e2236' : '#17324a';
+        sctx.lineWidth = 2.4 + strokeBoost * 0.65;
+        sctx.lineCap = 'round';
+        for (const e of CUBE_EDGES) {
+          const visible = faceFront[e.faces[0]] || faceFront[e.faces[1]];
+          if (!visible) continue;
+          const pa = projVerts[e.a], pb = projVerts[e.b];
+          sctx.beginPath();
+          sctx.moveTo(pa.x, pa.y);
+          sctx.lineTo(pb.x, pb.y);
+          sctx.stroke();
+        }
+
+        // 6) 截面交点圆点与标记（放在正方体实线之上，确保交点醒目）
+        const secDotColor = sec.kind === 'polygon' && sec.onCubeFace < 0 ? '#066d70' : '#c46a10';
+        for (let i = 0; i < secProj.length; i++) {
+          const p = secProj[i];
+          const r = (sec.kind === 'vertex' ? 7 : 5.2) + strokeBoost;
+          sctx.beginPath();
+          sctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          sctx.fillStyle = secDotColor;
+          sctx.fill();
+          sctx.lineWidth = 2;
+          sctx.strokeStyle = '#ffffff';
+          sctx.stroke();
+        }
+
+        // 7) 顶点标记（正方体顶点 A-D₁ + 截面交点 P₁-P₆）
+        if (state.showLabels) {
+          const cubeFont = isBig ? '700 20px "Cambria Math", Georgia, serif' : '700 17px "Cambria Math", Georgia, serif';
+          const secFont = isBig ? '700 16px "PingFang SC", "Microsoft YaHei", sans-serif' : '700 14px "PingFang SC", "Microsoft YaHei", sans-serif';
+          const center2D = cam.project([0, 0, 0]);
+
+          // 正方体 8 个顶点标记（向外径向偏移，避免压在线段上）
+          sctx.font = cubeFont;
+          sctx.textAlign = 'center';
+          sctx.textBaseline = 'middle';
+          for (let i = 0; i < CUBE_VERTS.length; i++) {
+            const pv = projVerts[i];
+            const dx = pv.x - center2D.x;
+            const dy = pv.y - center2D.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const off = isBig ? 22 : 19;
+            const lx = pv.x + (dx / len) * off;
+            const ly = pv.y + (dy / len) * off;
+
+            // 判断该顶点是否完全被遮挡（三个相邻面全朝背）
+            const vFaces = CUBE_FACES.filter(f => f.verts.includes(i));
+            const vVisible = vFaces.some(f => faceFront[f.id]);
+
+            sctx.lineWidth = 5;
+            sctx.strokeStyle = '#fafcfe';
+            sctx.lineJoin = 'round';
+            sctx.strokeText(CUBE_VERTS[i].name, lx, ly);
+            sctx.fillStyle = vVisible ? '#10263b' : '#6c8297';
+            sctx.fillText(CUBE_VERTS[i].name, lx, ly);
+          }
+
+          // 截面交点序号 P₁, P₂, ...（仅在未与正方体顶点重合，或清晰错位时标注）
+          if (sec.kind === 'polygon') {
+            let sx = 0, sy = 0;
+            secProj.forEach(p => { sx += p.x; sy += p.y; });
+            sx /= secProj.length;
+            sy /= secProj.length;
+
+            sctx.font = secFont;
+            for (let i = 0; i < secProj.length; i++) {
+              const p = secProj[i];
+              const pt = sec.points[i];
+              // 若截面顶点恰好落在正方体顶点上，跳过多余 P 标记（保留原正方体顶点字母更清晰）
+              if (pt.cubeVertex >= 0) continue;
+              const dx = p.x - sx;
+              const dy = p.y - sy;
+              const len = Math.hypot(dx, dy) || 1;
+              const off = isBig ? 18 : 15;
+              const lx = p.x + (dx / len) * off;
+              const ly = p.y + (dy / len) * off;
+              const label = `P${subDigit(i + 1)}`;
+              sctx.lineWidth = 4.5;
+              sctx.strokeStyle = '#fafcfe';
+              sctx.strokeText(label, lx, ly);
+              sctx.fillStyle = secDotColor;
+              sctx.fillText(label, lx, ly);
+            }
+          }
+        }
+      }
+
+      function subDigit(n) {
+        const map = '₀₁₂₃₄₅₆₇₈₉';
+        return String(n).split('').map(c => map[+c] || c).join('');
+      }
+
+      // ================================================================
+      // 6. 截面正视图（真实 2D 比例，垂直截平面观察，无透视变形）
+      // ================================================================
+      function drawOrtho(sec) {
+        const box = el('ortho-box');
+        box.classList.toggle('hidden', !state.showOrtho);
+        if (!state.showOrtho) return;
+
+        const { w, h, dpr } = resizeCanvas(orthoCanvas);
+        octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        octx.clearRect(0, 0, w, h);
+
+        const isBig = state.projection || Boolean(document.fullscreenElement);
+
+        // 浅网格背景
+        octx.fillStyle = '#ffffff';
+        octx.fillRect(0, 0, w, h);
+        octx.strokeStyle = '#eef3f8';
+        octx.lineWidth = 1;
+        const step = Math.round(w / 6);
+        for (let x = step; x < w; x += step) {
+          octx.beginPath(); octx.moveTo(x, 0); octx.lineTo(x, h); octx.stroke();
+        }
+        for (let y = step; y < h; y += step) {
+          octx.beginPath(); octx.moveTo(0, y); octx.lineTo(w, y); octx.stroke();
+        }
+
+        if (sec.kind === 'none') {
+          octx.fillStyle = '#7b8fa3';
+          octx.font = `${isBig ? 15 : 13}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+          octx.textAlign = 'center';
+          octx.textBaseline = 'middle';
+          octx.fillText('无截面', w / 2, h / 2);
+          return;
+        }
+
+        if (sec.kind === 'vertex') {
+          const cx = w / 2, cy = h / 2;
+          octx.beginPath();
+          octx.arc(cx, cy, 6.5, 0, Math.PI * 2);
+          octx.fillStyle = '#c46a10';
+          octx.fill();
+          octx.fillStyle = '#53677a';
+          octx.font = `600 ${isBig ? 14 : 12.5}px "PingFang SC", "Microsoft YaHei", sans-serif`;
+          octx.textAlign = 'center';
+          const vName = sec.points[0].cubeVertex >= 0 ? CUBE_VERTS[sec.points[0].cubeVertex].name : '';
+          octx.fillText(vName ? `单个顶点 ${vName}` : '单个交点', cx, cy + 24);
+          return;
+        }
+
+        // 计算定比缩放：使用固定最大截面跨度 2√2 ≈ 2.83 为基准，
+        // 这样拖动 d 时学生能直观看到截面真实大小的变化！
+        const maxSpan = 2.95;
+        const pad = 26;
+        const scale2D = Math.min(w - pad * 2, h - pad * 2) / maxSpan;
+
+        let minU = Infinity, maxU = -Infinity, minV = Infinity, maxV = -Infinity;
+        for (const [u, v] of sec.uv) {
+          if (u < minU) minU = u;
+          if (u > maxU) maxU = u;
+          if (v < minV) minV = v;
+          if (v > maxV) maxV = v;
+        }
+        const midU = (minU + maxU) / 2;
+        const midV = (minV + maxV) / 2;
+        const pts2D = sec.uv.map(([u, v]) => ({
+          x: w / 2 + (u - midU) * scale2D,
+          y: h / 2 - (v - midV) * scale2D
+        }));
+
+        if (sec.kind === 'edge') {
+          octx.beginPath();
+          octx.moveTo(pts2D[0].x, pts2D[0].y);
+          octx.lineTo(pts2D[1].x, pts2D[1].y);
+          octx.strokeStyle = '#c46a10';
+          octx.lineWidth = 4;
+          octx.lineCap = 'round';
+          octx.stroke();
+          pts2D.forEach((p, idx) => {
+            octx.beginPath();
+            octx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+            octx.fillStyle = '#c46a10';
+            octx.fill();
+            if (state.showLabels && sec.points[idx].cubeVertex >= 0) {
+              octx.fillStyle = '#132d42';
+              octx.font = `700 ${isBig ? 14 : 12.5}px "Cambria Math", Georgia, serif`;
+              octx.textAlign = 'center';
+              octx.fillText(CUBE_VERTS[sec.points[idx].cubeVertex].name, p.x, p.y - 12);
+            }
+          });
+          return;
+        }
+
+        // 多边形真实形状
+        const isCoplanar = sec.onCubeFace >= 0;
+        const strokeColor = isCoplanar ? '#b86b18' : '#067377';
+        octx.beginPath();
+        pts2D.forEach((p, i) => (i === 0 ? octx.moveTo(p.x, p.y) : octx.lineTo(p.x, p.y)));
+        octx.closePath();
+        octx.fillStyle = isCoplanar ? 'rgba(184, 107, 24, 0.22)' : 'rgba(8, 126, 130, 0.22)';
+        octx.fill();
+        octx.strokeStyle = strokeColor;
+        octx.lineWidth = isBig ? 3 : 2.5;
+        octx.lineJoin = 'round';
+        octx.stroke();
+
+        // 顶点与标号（与 3D 图一一对应）
+        let cx = 0, cy = 0;
+        pts2D.forEach(p => { cx += p.x; cy += p.y; });
+        cx /= pts2D.length;
+        cy /= pts2D.length;
+
+        for (let i = 0; i < pts2D.length; i++) {
+          const p = pts2D[i];
+          octx.beginPath();
+          octx.arc(p.x, p.y, isBig ? 4.2 : 3.6, 0, Math.PI * 2);
+          octx.fillStyle = strokeColor;
+          octx.fill();
+          octx.lineWidth = 1.5;
+          octx.strokeStyle = '#ffffff';
+          octx.stroke();
+
+          if (state.showLabels) {
+            const dx = p.x - cx, dy = p.y - cy;
+            const len = Math.hypot(dx, dy) || 1;
+            const off = isBig ? 15 : 13;
+            const lx = Math.max(12, Math.min(w - 12, p.x + (dx / len) * off));
+            const ly = Math.max(12, Math.min(h - 12, p.y + (dy / len) * off));
+            const lbl = sec.points[i].cubeVertex >= 0 ? CUBE_VERTS[sec.points[i].cubeVertex].name : `P${subDigit(i + 1)}`;
+            octx.font = `700 ${isBig ? 14 : 12}px "Cambria Math", "PingFang SC", sans-serif`;
+            octx.textAlign = 'center';
+            octx.textBaseline = 'middle';
+            octx.fillStyle = sec.points[i].cubeVertex >= 0 ? '#132d42' : strokeColor;
+            octx.fillText(lbl, lx, ly);
+          }
+        }
+      }
+
+      // ================================================================
+      // 7. HUD 边数与特殊边界状态更新
+      // ================================================================
+      const SIDE_NAMES = { 3: '三角形', 4: '四边形', 5: '五边形', 6: '六边形' };
+
+      function updateHUD(sec) {
+        const badge = el('hud-badge');
+        badge.classList.toggle('hidden', !state.showCount);
+        badge.classList.remove('is-degenerate', 'is-empty');
+
+        const titleEl = el('hud-title');
+        const subEl = el('hud-sub');
+
+        if (sec.kind === 'none') {
+          badge.classList.add('is-empty');
+          titleEl.textContent = '无有效截面';
+          subEl.textContent = '截平面未与正方体相交';
+        } else if (sec.kind === 'vertex') {
+          badge.classList.add('is-degenerate');
+          const vName = sec.points[0].cubeVertex >= 0 ? CUBE_VERTS[sec.points[0].cubeVertex].name : '';
+          titleEl.textContent = '退化：单个顶点';
+          subEl.textContent = vName ? `截平面仅经过顶点 ${vName}` : '未形成多边形截面';
+        } else if (sec.kind === 'edge') {
+          badge.classList.add('is-degenerate');
+          const names = sec.points.map(p => (p.cubeVertex >= 0 ? CUBE_VERTS[p.cubeVertex].name : '')).filter(Boolean);
+          titleEl.textContent = '退化：一条棱';
+          subEl.textContent = names.length === 2 ? `截平面仅经过棱 ${names[0]}${names[1]}` : '未形成多边形截面';
+        } else {
+          const name = SIDE_NAMES[sec.sides] || `${sec.sides} 边形`;
+          titleEl.textContent = `${name}（${sec.sides} 边）`;
+          if (sec.onCubeFace >= 0) {
+            badge.classList.add('is-degenerate');
+            subEl.textContent = '截平面与正方体表面重合';
+          } else if (sec.vertexHits > 0) {
+            const vList = sec.points.filter(p => p.cubeVertex >= 0).map(p => CUBE_VERTS[p.cubeVertex].name).join('、');
+            subEl.textContent = `经过正方体顶点：${vList}`;
+          } else {
+            subEl.textContent = `截平面与 ${sec.sides} 个表面相交`;
+          }
+        }
+      }
+
+      // ================================================================
+      // 8. 滑块与控件同步
+      // ================================================================
+      function paintSlider(input) {
+        const min = parseFloat(input.min);
+        const max = parseFloat(input.max);
+        const val = parseFloat(input.value);
+        const pct = ((val - min) / (max - min)) * 100;
+        input.style.background = `linear-gradient(90deg, #087e82 0%, #087e82 ${pct}%, #d7e2ec ${pct}%, #d7e2ec 100%)`;
+      }
+
+      function syncControls() {
+        const slD = el('sl-d');
+        const slTh = el('sl-theta');
+        const slPh = el('sl-phi');
+
+        slD.value = state.d.toFixed(3);
+        slTh.value = state.theta.toFixed(1);
+        slPh.value = state.phi.toFixed(1);
+
+        el('val-d').textContent = (state.d >= 0 ? '+' : '') + state.d.toFixed(2);
+        el('val-theta').textContent = `${Math.round(state.theta)}°`;
+        el('val-phi').textContent = `${state.phi.toFixed(1)}°`;
+
+        paintSlider(slD);
+        paintSlider(slTh);
+        paintSlider(slPh);
+
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.preset === state.activePreset);
+        });
+
+        const setTog = (id, on) => {
+          const b = el(id);
+          b.classList.toggle('on', on);
+          b.setAttribute('aria-pressed', String(on));
+        };
+        setTog('tog-count', state.showCount);
+        setTog('tog-labels', state.showLabels);
+        setTog('tog-ortho', state.showOrtho);
+        setTog('tog-plane', state.showPlane);
+
+        const pBtn = el('btn-proj');
+        pBtn.textContent = state.projection ? '退出投影大字' : '投影大字';
+        pBtn.classList.toggle('active-toggle', state.projection);
+        pBtn.setAttribute('aria-pressed', String(state.projection));
+      }
+
+      function renderAll() {
+        const sec = computeCrossSection(state.theta, state.phi, state.d);
+        updateHUD(sec);
+        drawScene(sec);
+        drawOrtho(sec);
+      }
+
+      function applyPreset(key) {
+        const p = PRESETS[key];
+        if (!p) return;
+        state.theta = p.theta;
+        state.phi = p.phi;
+        state.d = p.d;
+        state.activePreset = key;
+        syncControls();
+        renderAll();
+      }
+
+      function resetView() {
+        state.yaw = DEFAULT_VIEW.yaw;
+        state.pitch = DEFAULT_VIEW.pitch;
+        state.zoom = DEFAULT_VIEW.zoom;
+        renderAll();
+      }
+
+      function resetAll() {
+        state.yaw = DEFAULT_VIEW.yaw;
+        state.pitch = DEFAULT_VIEW.pitch;
+        state.zoom = DEFAULT_VIEW.zoom;
+        applyPreset('hex');
+      }
+
+      // 绑定预设按钮
+      el('presets').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-preset]');
+        if (btn) applyPreset(btn.dataset.preset);
+      });
+
+      // 绑定滑块连续更新
+      el('sl-d').addEventListener('input', e => {
+        state.d = parseFloat(e.target.value);
+        state.activePreset = null;
+        syncControls();
+        renderAll();
+      });
+
+      el('sl-theta').addEventListener('input', e => {
+        state.theta = parseFloat(e.target.value);
+        state.activePreset = null;
+        syncControls();
+        renderAll();
+      });
+
+      el('sl-phi').addEventListener('input', e => {
+        state.phi = parseFloat(e.target.value);
+        state.activePreset = null;
+        syncControls();
+        renderAll();
+      });
+
+      // 绑定显示开关
+      el('tog-count').onclick = () => { state.showCount = !state.showCount; syncControls(); renderAll(); };
+      el('tog-labels').onclick = () => { state.showLabels = !state.showLabels; syncControls(); renderAll(); };
+      el('tog-ortho').onclick = () => { state.showOrtho = !state.showOrtho; syncControls(); renderAll(); };
+      el('tog-plane').onclick = () => { state.showPlane = !state.showPlane; syncControls(); renderAll(); };
+
+      // 复位与大屏控制
+      el('btn-reset-view').onclick = resetView;
+      el('btn-reset-all').onclick = resetAll;
+      el('btn-reset-top').onclick = resetAll;
+
+      el('btn-proj').onclick = () => {
+        state.projection = !state.projection;
+        document.body.classList.toggle('projection', state.projection);
+        syncControls();
+        renderAll();
+      };
+
+      function toggleFullscreen() {
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      }
+
+      el('btn-full').onclick = toggleFullscreen;
+      document.addEventListener('fullscreenchange', () => {
+        const isFull = Boolean(document.fullscreenElement);
+        document.body.classList.toggle('is-fullscreen', isFull);
+        const btn = el('btn-full');
+        btn.textContent = isFull ? '退出全屏' : '全屏';
+        btn.classList.toggle('active-toggle', isFull);
+        renderAll();
+      });
+
+      // 键盘快捷键（仅在非输入态响应）
+      document.addEventListener('keydown', e => {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'r' || e.key === 'R') resetAll();
+        else if (e.key === 'p' || e.key === 'P') {
+          state.projection = !state.projection;
+          document.body.classList.toggle('projection', state.projection);
+          syncControls();
+          renderAll();
+        } else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+        else if (e.key === '3') applyPreset('tri');
+        else if (e.key === '4') applyPreset('quad');
+        else if (e.key === '5') applyPreset('pent');
+        else if (e.key === '6') applyPreset('hex');
+      });
+
+      // ================================================================
+      // 9. 鼠标拖拽 + 滚轮缩放 + 手机单指旋转/双指捏合缩放
+      // ================================================================
+      const pointers = new Map();
+      let lastX = 0, lastY = 0;
+      let lastPinchDist = 0;
+
+      sceneCanvas.addEventListener('pointerdown', e => {
+        sceneCanvas.setPointerCapture(e.pointerId);
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (pointers.size === 1) {
+          lastX = e.clientX;
+          lastY = e.clientY;
+          sceneCanvas.classList.add('dragging');
+        } else if (pointers.size === 2) {
+          const pts = [...pointers.values()];
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      sceneCanvas.addEventListener('pointermove', e => {
+        if (!pointers.has(e.pointerId)) return;
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (pointers.size === 1) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          state.yaw -= dx * 0.0085;
+          state.pitch = Math.max(-82 * DEG, Math.min(82 * DEG, state.pitch + dy * 0.0085));
+          renderAll();
+        } else if (pointers.size === 2) {
+          const pts = [...pointers.values()];
+          const dNow = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist > 10) {
+            state.zoom = Math.max(0.68, Math.min(1.65, state.zoom * (dNow / lastPinchDist)));
+            renderAll();
+          }
+          lastPinchDist = dNow;
+        }
+      });
+
+      function endPointer(e) {
+        pointers.delete(e.pointerId);
+        if (pointers.size === 1) {
+          const remaining = [...pointers.values()][0];
+          lastX = remaining.x;
+          lastY = remaining.y;
+        } else if (pointers.size === 0) {
+          sceneCanvas.classList.remove('dragging');
+        }
+      }
+
+      sceneCanvas.addEventListener('pointerup', endPointer);
+      sceneCanvas.addEventListener('pointercancel', endPointer);
+
+      sceneCanvas.addEventListener('wheel', e => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 0.93 : 1.07;
+        state.zoom = Math.max(0.68, Math.min(1.65, state.zoom * factor));
+        renderAll();
+      }, { passive: false });
+
+      window.addEventListener('resize', renderAll);
+
+      // 暴露只读检测接口便于自动化验证，不影响正常使用
+      window.__CUBE_SECTION_DEBUG__ = {
+        getState: () => ({ ...state }),
+        compute: (th, ph, d) => computeCrossSection(th, ph, d),
+        setParams: (th, ph, d) => {
+          state.theta = th;
+          state.phi = ph;
+          state.d = d;
+          state.activePreset = null;
+          syncControls();
+          renderAll();
+          return computeCrossSection(th, ph, d);
+        }
+      };
+
+      syncControls();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

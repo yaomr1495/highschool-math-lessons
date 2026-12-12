@@ -17,7 +17,8 @@
 │   ├── js/home.js                           # 目录渲染、专题筛选与搜索逻辑
 │   └── favicon.svg                          # 网站图标
 ├── lessons/
-│   └── 009-focal-chord-trapezoid.html       # 第 9 题｜焦点弦里的隐藏梯形（独立离线 HTML）
+│   ├── 009-focal-chord-trapezoid.html       # 第 9 题｜焦点弦里的隐藏梯形（独立离线 HTML）
+│   └── 010-cube-cross-section.html          # 立体几何教具｜正方体截面（独立离线 HTML）
 ├── .nojekyll                                # 告知 GitHub Pages 直接发布静态文件
 └── README.md
 ```

@@ -8,6 +8,52 @@ window.MATH_CATALOG = {
   siteTitle: '高中数学交互课件库',
   lessons: [
     {
+      id: '010-cube-cross-section',
+      code: '立体几何',
+      title: '正方体截面',
+      topic: '立体几何',
+      questionType: '交互教具',
+      grade: '高一 / 高三复习',
+      duration: '课堂即时演示',
+      date: '2026-12',
+      file: 'lessons/010-cube-cross-section.html',
+      downloadName: '正方体截面-立体几何交互教具.html',
+      summary: '自由旋转正方体视角并连续调节截平面位置与倾斜方向，实时展示三至六边形截面、顶点与棱退化边界及截面真实正视图。',
+      tags: ['正方体', '截面', '空间几何', '多边形', '正视图', '立体几何'],
+      highlights: ['自由旋转视角', '3–6 边形预设', '真实截面正视图'],
+      previewSvg: `
+        <svg viewBox="0 0 360 180" role="img" aria-label="正方体及其正六边形截面示意图">
+          <rect width="360" height="180" rx="8" fill="#fafcfe"/>
+          <line x1="150" y1="112" x2="150" y2="38" stroke="#8da3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="150" y1="112" x2="112" y2="142" stroke="#8da3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <line x1="150" y1="112" x2="232" y2="112" stroke="#8da3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <polygon points="191,38 232,75 213,127 153,142 112,105 131,53" fill="#087e82" fill-opacity="0.25" stroke="#087e82" stroke-width="2.4"/>
+          <line x1="112" y1="68" x2="194" y2="68" stroke="#17324a" stroke-width="2.1"/>
+          <line x1="194" y1="68" x2="232" y2="38" stroke="#17324a" stroke-width="2.1"/>
+          <line x1="232" y1="38" x2="150" y2="38" stroke="#17324a" stroke-width="2.1"/>
+          <line x1="150" y1="38" x2="112" y2="68" stroke="#17324a" stroke-width="2.1"/>
+          <line x1="112" y1="68" x2="112" y2="142" stroke="#17324a" stroke-width="2.1"/>
+          <line x1="194" y1="68" x2="194" y2="142" stroke="#17324a" stroke-width="2.1"/>
+          <line x1="232" y1="38" x2="232" y2="112" stroke="#17324a" stroke-width="2.1"/>
+          <line x1="112" y1="142" x2="194" y2="142" stroke="#17324a" stroke-width="2.1"/>
+          <line x1="194" y1="142" x2="232" y2="112" stroke="#17324a" stroke-width="2.1"/>
+          <circle cx="191" cy="38" r="3" fill="#066d70"/>
+          <circle cx="232" cy="75" r="3" fill="#066d70"/>
+          <circle cx="213" cy="127" r="3" fill="#066d70"/>
+          <circle cx="153" cy="142" r="3" fill="#066d70"/>
+          <circle cx="112" cy="105" r="3" fill="#066d70"/>
+          <circle cx="131" cy="53" r="3" fill="#066d70"/>
+          <text x="100" y="150" font-size="12" font-weight="700" fill="#132d42">A</text>
+          <text x="198" y="152" font-size="12" font-weight="700" fill="#132d42">B</text>
+          <text x="238" y="117" font-size="12" font-weight="700" fill="#132d42">C</text>
+          <text x="95" y="68" font-size="12" font-weight="700" fill="#132d42">A₁</text>
+          <text x="180" y="81" font-size="12" font-weight="700" fill="#132d42">B₁</text>
+          <text x="237" y="39" font-size="12" font-weight="700" fill="#132d42">C₁</text>
+          <text x="139" y="34" font-size="12" font-weight="700" fill="#132d42">D₁</text>
+        </svg>
+      `
+    },
+    {
       id: '009-focal-chord-trapezoid',
       code: '第 9 题',
       title: '焦点弦里的隐藏梯形',
